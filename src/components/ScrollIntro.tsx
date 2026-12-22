@@ -3,7 +3,6 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { ChevronRight, CheckCircle2, Video } from 'lucide-react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { ThreeCanvas } from './ThreeCanvas';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -69,8 +68,11 @@ export const ScrollIntro: React.FC<ScrollIntroProps> = ({ onEnterDashboard }) =>
   const resp = (d: number, m: number) => `text-${m}px md:text-${d}px`;
 
   return (
-    <div ref={containerRef} className="relative w-screen h-screen overflow-hidden bg-[#0A0F1E]">
-      <ThreeCanvas activeSlide={activeSlide} />
+    <div ref={containerRef} className="relative w-screen h-screen overflow-hidden bg-[#F8FAFC]">
+      {/* Ambient aurora */}
+      <div className="absolute top-[-10%] left-[10%] w-[520px] h-[520px] rounded-full bg-indigo-500/20 blur-[120px] pointer-events-none z-0 ambient-blob" />
+      <div className="absolute bottom-[-10%] right-[5%] w-[440px] h-[440px] rounded-full bg-violet-500/20 blur-[120px] pointer-events-none z-0 ambient-blob-2" />
+      <div className="absolute top-[40%] right-[30%] w-[360px] h-[360px] rounded-full bg-cyan-400/20 blur-[120px] pointer-events-none z-0 ambient-blob-3" />
 
       {/* Grid overlay */}
       <div className="absolute inset-0 pointer-events-none z-0 bg-grid-overlay" />
@@ -96,7 +98,7 @@ export const ScrollIntro: React.FC<ScrollIntroProps> = ({ onEnterDashboard }) =>
             className={`rounded-full transition-all duration-300 ${
               activeSlide === i
                 ? 'w-[10px] h-[10px] bg-[#4F8EF7] shadow-[0_0_12px_#4F8EF7]'
-                : 'w-[6px] h-[6px] bg-[rgba(255,255,255,0.3)]'
+                : 'w-[6px] h-[6px] bg-[rgba(15,23,42,0.25)]'
             }`}
           />
         ))}
@@ -122,7 +124,7 @@ export const ScrollIntro: React.FC<ScrollIntroProps> = ({ onEnterDashboard }) =>
               >
                 AI-POWERED CAREER PLATFORM
               </motion.span>
-              <h1 className="text-[44px] md:text-[80px] font-[800] font-syne text-[#F9FAFB] leading-[1.1] tracking-tight">
+              <h1 className="text-[44px] md:text-[80px] font-[800] font-syne text-[#0F172A] leading-[1.1] tracking-tight">
                 {"Your Career,\nUpgraded.".split('\n').map((line, li) => (
                   <span key={li} className="block">
                     {line.split(' ').map((word, wi) => (
@@ -142,7 +144,7 @@ export const ScrollIntro: React.FC<ScrollIntroProps> = ({ onEnterDashboard }) =>
               </h1>
               <motion.p
                 custom={3} variants={stagger} initial="initial" animate="animate"
-                className="text-lg md:text-xl text-[#9CA3AF] max-w-[520px] mx-auto leading-relaxed"
+                className="text-lg md:text-xl text-[#64748B] max-w-[520px] mx-auto leading-relaxed"
               >
                 Know exactly where you stand — before you apply.
               </motion.p>
@@ -157,7 +159,7 @@ export const ScrollIntro: React.FC<ScrollIntroProps> = ({ onEnterDashboard }) =>
                   Get Started{' '}
                   <ChevronRight size={18} className="group-hover:translate-x-1 transition-transform" />
                 </button>
-                <span className="text-[10px] uppercase tracking-wider text-[#9CA3AF] animate-pulse">
+                <span className="text-[10px] uppercase tracking-wider text-[#64748B] animate-pulse">
                   Scroll Down to Explore
                 </span>
               </motion.div>
@@ -174,23 +176,23 @@ export const ScrollIntro: React.FC<ScrollIntroProps> = ({ onEnterDashboard }) =>
                 className="space-y-6 order-2 md:order-1"
               >
                 {/* Mock resume card */}
-                <div className="bg-[#111827] border border-white/5 rounded-2xl p-6 border-l-4 border-[#4F8EF7] relative overflow-hidden">
+                <div className="bg-[#FFFFFF] border border-slate-200 rounded-2xl p-6 border-l-4 border-[#4F8EF7] relative overflow-hidden">
                   <div className="absolute top-[-20px] right-[-20px] w-[120px] h-[120px] bg-[#4F8EF7]/[0.06] rounded-full blur-[40px]" />
                   <div className="flex justify-between items-center mb-4">
                     <span className="text-[10px] font-bold tracking-widest text-[#4F8EF7] px-2.5 py-1 bg-[#4F8EF7]/10 rounded-full uppercase">Resume Profile</span>
-                    <span className="text-xs text-[#9CA3AF]">Jane Doe — Sr. Frontend Engineer</span>
+                    <span className="text-xs text-[#64748B]">Jane Doe — Sr. Frontend Engineer</span>
                   </div>
-                  <div className="space-y-3 text-xs text-[#9CA3AF]">
-                    <div className="p-2.5 bg-gray-900/60 rounded-lg border border-white/5 line-through decoration-[#EF4444] opacity-60">
+                  <div className="space-y-3 text-xs text-[#64748B]">
+                    <div className="p-2.5 bg-slate-100 rounded-lg border border-slate-200 line-through decoration-[#EF4444] opacity-70">
                       - Built web interfaces using HTML, CSS and Javascript.
                     </div>
-                    <div className="p-2.5 bg-[#4F8EF7]/5 rounded-lg border border-[#4F8EF7]/20 text-[#F9FAFB] font-semibold">
+                    <div className="p-2.5 bg-[#4F8EF7]/5 rounded-lg border border-[#4F8EF7]/20 text-[#0F172A] font-semibold">
                       + Architected responsive React apps with TypeScript, boosting performance by 24%.
                     </div>
-                    <div className="p-2.5 bg-gray-900/60 rounded-lg border border-white/5 line-through decoration-[#EF4444] opacity-60">
+                    <div className="p-2.5 bg-slate-100 rounded-lg border border-slate-200 line-through decoration-[#EF4444] opacity-70">
                       - Worked with team to deliver projects on time.
                     </div>
-                    <div className="p-2.5 bg-[#4F8EF7]/5 rounded-lg border border-[#4F8EF7]/20 text-[#F9FAFB] font-semibold">
+                    <div className="p-2.5 bg-[#4F8EF7]/5 rounded-lg border border-[#4F8EF7]/20 text-[#0F172A] font-semibold">
                       + Led cross-functional delivery of 3 major features, reducing time-to-market by 30%.
                     </div>
                   </div>
@@ -200,11 +202,11 @@ export const ScrollIntro: React.FC<ScrollIntroProps> = ({ onEnterDashboard }) =>
                   initial={{ opacity: 0, x: -40 }}
                   animate={{ opacity: 1, x: 0 }}
                   transition={{ duration: 0.6, delay: 0.3 }}
-                  className="bg-[#111827] border border-white/5 rounded-2xl p-5 flex items-center gap-6 border-l-4 border-[#10B981]"
+                  className="bg-[#FFFFFF] border border-slate-200 rounded-2xl p-5 flex items-center gap-6 border-l-4 border-[#10B981]"
                 >
                   <div className="relative w-[90px] h-[90px] flex-shrink-0">
                     <svg className="w-full h-full transform -rotate-90">
-                      <circle cx="45" cy="45" r="36" className="stroke-gray-800" strokeWidth="6" fill="transparent" />
+                      <circle cx="45" cy="45" r="36" className="stroke-slate-200" strokeWidth="6" fill="transparent" />
                       <circle cx="45" cy="45" r="36" className="stroke-[#4F8EF7]" strokeWidth="6" fill="transparent"
                         strokeDasharray={2 * Math.PI * 36}
                         strokeDashoffset={2 * Math.PI * 36 * (1 - matchScore / 100)}
@@ -212,13 +214,13 @@ export const ScrollIntro: React.FC<ScrollIntroProps> = ({ onEnterDashboard }) =>
                       />
                     </svg>
                     <div className="absolute inset-0 flex flex-col items-center justify-center">
-                      <span className="text-lg font-bold font-syne text-[#F9FAFB]">{matchScore}%</span>
-                      <span className="text-[7px] text-[#9CA3AF] uppercase tracking-wider">Score</span>
+                      <span className="text-lg font-bold font-syne text-[#0F172A]">{matchScore}%</span>
+                      <span className="text-[7px] text-[#64748B] uppercase tracking-wider">Score</span>
                     </div>
                   </div>
                   <div>
-                    <h4 className="text-sm font-bold text-[#F9FAFB] font-syne">Job Match Score</h4>
-                    <p className="text-xs text-[#9CA3AF] leading-relaxed mt-1">Your resume scores 87% against Senior Frontend Engineer roles.</p>
+                    <h4 className="text-sm font-bold text-[#0F172A] font-syne">Job Match Score</h4>
+                    <p className="text-xs text-[#64748B] leading-relaxed mt-1">Your resume scores 87% against Senior Frontend Engineer roles.</p>
                   </div>
                 </motion.div>
               </motion.div>
@@ -228,11 +230,11 @@ export const ScrollIntro: React.FC<ScrollIntroProps> = ({ onEnterDashboard }) =>
                 transition={{ duration: 0.8, delay: 0.2 }}
                 className="order-1 md:order-2 space-y-6"
               >
-                <h2 className="text-[32px] md:text-[52px] font-bold font-syne text-[#F9FAFB] leading-tight">
+                <h2 className="text-[32px] md:text-[52px] font-bold font-syne text-[#0F172A] leading-tight">
                   Does your resume speak the <br />
                   <span className="text-[#4F8EF7]">language of the job?</span>
                 </h2>
-                <p className="text-base md:text-lg text-[#9CA3AF] leading-relaxed max-w-md">
+                <p className="text-base md:text-lg text-[#64748B] leading-relaxed max-w-md">
                   AI reads your resume against any job description and tells you exactly what's missing.
                 </p>
               </motion.div>
@@ -248,7 +250,7 @@ export const ScrollIntro: React.FC<ScrollIntroProps> = ({ onEnterDashboard }) =>
                 transition={{ duration: 0.8 }}
                 className="space-y-6"
               >
-                <h2 className="text-[36px] md:text-[56px] font-bold font-syne text-[#F9FAFB] leading-tight">
+                <h2 className="text-[36px] md:text-[56px] font-bold font-syne text-[#0F172A] leading-tight">
                   {"Answer like you've done this before.".split(' ').map((word, i) => (
                     <motion.span
                       key={i}
@@ -261,13 +263,13 @@ export const ScrollIntro: React.FC<ScrollIntroProps> = ({ onEnterDashboard }) =>
                     </motion.span>
                   ))}
                   <br />
-                  <span className="text-[#A78BFA]">done this before.</span>
+                  <span className="text-[#7C5BD4]">done this before.</span>
                 </h2>
                 <motion.p
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.6, delay: 0.4 }}
-                  className="text-base md:text-lg text-[#9CA3AF] leading-relaxed"
+                  className="text-base md:text-lg text-[#64748B] leading-relaxed"
                 >
                   AI-generated questions. Instant feedback on your content, tone, and delivery.
                 </motion.p>
@@ -278,35 +280,35 @@ export const ScrollIntro: React.FC<ScrollIntroProps> = ({ onEnterDashboard }) =>
                 transition={{ duration: 0.7, delay: 0.15 }}
                 className="flex flex-col items-center gap-6"
               >
-                <div className="bg-[#111827] border border-white/5 rounded-[20px] overflow-hidden shadow-[0_0_40px_rgba(167,139,250,0.2)] relative max-w-sm w-full">
-                  <div className="bg-gray-900/80 px-4 py-3 border-b border-white/5 flex items-center justify-between">
+                <div className="bg-[#FFFFFF] border border-slate-200 rounded-[20px] overflow-hidden shadow-[0_0_40px_rgba(167,139,250,0.15)] relative max-w-sm w-full">
+                  <div className="bg-slate-50 px-4 py-3 border-b border-slate-200 flex items-center justify-between">
                     <div className="flex items-center gap-2">
                       <div className="flex gap-1">
                         <div className="w-2 h-2 rounded-full bg-red-500" />
                         <div className="w-2 h-2 rounded-full bg-yellow-500" />
                         <div className="w-2 h-2 rounded-full bg-green-500" />
                       </div>
-                      <span className="text-[10px] font-bold uppercase tracking-wider text-[#9CA3AF] ml-2">AI Interviewer</span>
+                      <span className="text-[10px] font-bold uppercase tracking-wider text-[#64748B] ml-2">AI Interviewer</span>
                     </div>
-                    <span className="text-[10px] text-[#9CA3AF] bg-[#A78BFA]/10 px-2 py-0.5 rounded-full font-mono flex items-center gap-1">
+                    <span className="text-[10px] text-[#64748B] bg-[#A78BFA]/10 px-2 py-0.5 rounded-full font-mono flex items-center gap-1">
                       <span className="w-1.5 h-1.5 rounded-full bg-red-500 animate-pulse" />
                       00:42
                     </span>
                   </div>
-                  <div className="py-8 flex flex-col items-center justify-center bg-gray-950/20 gap-4">
-                    <div className="w-[72px] h-[72px] rounded-full bg-[rgba(167,139,250,0.1)] flex items-center justify-center border border-[rgba(167,139,250,0.2)]">
-                      <Video className="text-[#A78BFA]" size={28} />
+                  <div className="py-8 flex flex-col items-center justify-center bg-slate-50/60 gap-4">
+                    <div className="w-[72px] h-[72px] rounded-full bg-[rgba(167,139,250,0.1)] flex items-center justify-center border border-[rgba(167,139,250,0.25)]">
+                      <Video className="text-[#7C5BD4]" size={28} />
                     </div>
                     <div className="flex items-center gap-2">
                       <span className="w-2 h-2 rounded-full bg-red-500 animate-pulse" />
-                      <span className="text-[10px] font-bold text-red-400 tracking-wider uppercase">REC</span>
-                      <span className="text-[10px] text-[#9CA3AF] font-mono">00:42</span>
+                      <span className="text-[10px] font-bold text-red-500 tracking-wider uppercase">REC</span>
+                      <span className="text-[10px] text-[#64748B] font-mono">00:42</span>
                     </div>
-                    <p className="text-xs text-[#9CA3AF] italic text-center px-6">"Tell me about a time you optimized a complex system..."</p>
+                    <p className="text-xs text-[#475569] italic text-center px-6">"Tell me about a time you optimized a complex system..."</p>
                   </div>
-                  <div className="bg-gray-950/60 px-4 py-4 border-t border-white/5 flex justify-center gap-6">
+                  <div className="bg-slate-50 px-4 py-4 border-t border-slate-200 flex justify-center gap-6">
                     {[Video, Video, Video].map((Icon, i) => (
-                      <div key={i} className="w-8 h-8 rounded-full bg-white/5 flex items-center justify-center text-[#9CA3AF]">
+                      <div key={i} className="w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center text-[#64748B]">
                         <Icon size={14} />
                       </div>
                     ))}
@@ -346,8 +348,8 @@ export const ScrollIntro: React.FC<ScrollIntroProps> = ({ onEnterDashboard }) =>
                   transition={{ duration: 0.6, delay: 0.1 }}
                   className="bg-[rgba(239,68,68,0.05)] border border-[rgba(239,68,68,0.2)] rounded-2xl p-6 relative"
                 >
-                  <span className="text-[10px] font-bold tracking-widest text-[#9CA3AF] px-2 py-0.5 bg-white/5 rounded-full uppercase">Original</span>
-                  <p className="text-xs text-[#9CA3AF] leading-relaxed mt-3 font-mono">
+                  <span className="text-[10px] font-bold tracking-widest text-[#64748B] px-2 py-0.5 bg-slate-100 rounded-full uppercase">Original</span>
+                  <p className="text-xs text-[#64748B] leading-relaxed mt-3 font-mono">
                     <span className="line-through decoration-[#EF4444]/50">Hey, I am interested in the job. I saw your post. Here is my resume.</span>
                     <br />
                     <span className="line-through decoration-[#EF4444]/50">Let me know if we can talk.</span>
@@ -360,7 +362,7 @@ export const ScrollIntro: React.FC<ScrollIntroProps> = ({ onEnterDashboard }) =>
                   className="bg-[rgba(16,185,129,0.05)] border border-[rgba(16,185,129,0.2)] rounded-2xl p-6 relative shadow-[0_0_30px_rgba(16,185,129,0.06)]"
                 >
                   <span className="text-[10px] font-bold tracking-widest text-[#10B981] px-2 py-0.5 bg-[rgba(16,185,129,0.1)] rounded-full uppercase">Enhanced ✓</span>
-                  <p className="text-xs text-[#F9FAFB] leading-relaxed mt-3 font-mono">
+                  <p className="text-xs text-[#0F172A] leading-relaxed mt-3 font-mono">
                     Dear Hiring Manager,<br /><br />
                     I am writing to express my strong interest in the role. With my background in full-stack architecture, I am eager to discuss how I can contribute to your projects.
                   </p>
@@ -372,11 +374,11 @@ export const ScrollIntro: React.FC<ScrollIntroProps> = ({ onEnterDashboard }) =>
                 transition={{ duration: 0.8, delay: 0.2 }}
                 className="order-1 md:order-2 space-y-6"
               >
-                <h2 className="text-[36px] md:text-[56px] font-bold font-syne text-[#F9FAFB] leading-tight">
+                <h2 className="text-[36px] md:text-[56px] font-bold font-syne text-[#0F172A] leading-tight">
                   Write emails that{' '}
                   <span className="text-[#10B981]">get replies.</span>
                 </h2>
-                <p className="text-base md:text-lg text-[#9CA3AF] leading-relaxed">
+                <p className="text-base md:text-lg text-[#64748B] leading-relaxed">
                   Paste any professional writing. Get an AI-polished version with every change explained.
                 </p>
               </motion.div>
@@ -390,7 +392,7 @@ export const ScrollIntro: React.FC<ScrollIntroProps> = ({ onEnterDashboard }) =>
                 initial={{ opacity: 0, scale: 0.9 }}
                 animate={{ opacity: 1, scale: 1 }}
                 transition={{ duration: 0.9, ease: [0.34, 1.56, 0.64, 1] }}
-                className="text-[44px] md:text-[80px] font-[800] font-syne text-[#F9FAFB] tracking-tight leading-[1.1]"
+                className="text-[44px] md:text-[80px] font-[800] font-syne text-[#0F172A] tracking-tight leading-[1.1]"
               >
                 Ready to <span className="text-gradient">stand out?</span>
               </motion.h2>
@@ -398,7 +400,7 @@ export const ScrollIntro: React.FC<ScrollIntroProps> = ({ onEnterDashboard }) =>
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.6, delay: 0.3 }}
-                className="text-lg md:text-xl text-[#9CA3AF] max-w-xl mx-auto leading-relaxed"
+                className="text-lg md:text-xl text-[#64748B] max-w-xl mx-auto leading-relaxed"
               >
                 Join thousands upgrading their career with HireBoost.
               </motion.p>
@@ -421,7 +423,7 @@ export const ScrollIntro: React.FC<ScrollIntroProps> = ({ onEnterDashboard }) =>
                       initial={{ opacity: 0, y: 10 }}
                       animate={{ opacity: 1, y: 0 }}
                       transition={{ duration: 0.4, delay: 0.7 + i * 0.12 }}
-                      className="flex items-center gap-2 text-sm text-[#9CA3AF] font-medium"
+                      className="flex items-center gap-2 text-sm text-[#64748B] font-medium"
                     >
                       <CheckCircle2 className="text-[#10B981]" size={16} />
                       <span>{tag}</span>

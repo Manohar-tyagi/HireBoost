@@ -398,26 +398,26 @@ export const ResumeBuilder: React.FC = () => {
               <>
                 <input type="text" placeholder="Full Name" value={resumeData.personalInfo.name}
                   onChange={e => updatePI('name', e.target.value)}
-                  className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-2.5 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-[#4F8EF7] transition-colors" />
+                  className="w-full bg-slate-100 border border-slate-300 rounded-lg px-4 py-2.5 text-sm text-[#0F172A] placeholder-slate-400 focus:outline-none focus:border-[#4F8EF7] transition-colors" />
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <input type="email" placeholder="Email" value={resumeData.personalInfo.email}
                     onChange={e => updatePI('email', e.target.value)}
-                    className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-2.5 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-[#4F8EF7] transition-colors" />
+                    className="w-full bg-slate-100 border border-slate-300 rounded-lg px-4 py-2.5 text-sm text-[#0F172A] placeholder-slate-400 focus:outline-none focus:border-[#4F8EF7] transition-colors" />
                   <input type="tel" placeholder="Phone" value={resumeData.personalInfo.phone}
                     onChange={e => updatePI('phone', e.target.value)}
-                    className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-2.5 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-[#4F8EF7] transition-colors" />
+                    className="w-full bg-slate-100 border border-slate-300 rounded-lg px-4 py-2.5 text-sm text-[#0F172A] placeholder-slate-400 focus:outline-none focus:border-[#4F8EF7] transition-colors" />
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <input type="text" placeholder="Location (e.g. San Francisco, CA)" value={resumeData.personalInfo.location}
                     onChange={e => updatePI('location', e.target.value)}
-                    className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-2.5 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-[#4F8EF7] transition-colors" />
+                    className="w-full bg-slate-100 border border-slate-300 rounded-lg px-4 py-2.5 text-sm text-[#0F172A] placeholder-slate-400 focus:outline-none focus:border-[#4F8EF7] transition-colors" />
                   <input type="text" placeholder="LinkedIn URL" value={resumeData.personalInfo.linkedin}
                     onChange={e => updatePI('linkedin', e.target.value)}
-                    className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-2.5 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-[#4F8EF7] transition-colors" />
+                    className="w-full bg-slate-100 border border-slate-300 rounded-lg px-4 py-2.5 text-sm text-[#0F172A] placeholder-slate-400 focus:outline-none focus:border-[#4F8EF7] transition-colors" />
                 </div>
                 <input type="text" placeholder="Website / Portfolio (optional)" value={resumeData.personalInfo.website}
                   onChange={e => updatePI('website', e.target.value)}
-                  className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-2.5 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-[#4F8EF7] transition-colors" />
+                  className="w-full bg-slate-100 border border-slate-300 rounded-lg px-4 py-2.5 text-sm text-[#0F172A] placeholder-slate-400 focus:outline-none focus:border-[#4F8EF7] transition-colors" />
               </>
             )}
             {id === 'summary' && (
@@ -425,9 +425,9 @@ export const ResumeBuilder: React.FC = () => {
                 <textarea placeholder="Write a brief professional summary highlighting your experience and career goals..."
                   rows={4} value={resumeData.summary}
                   onChange={e => { if (e.target.value.length <= 300) updateField('summary', e.target.value); }}
-                  className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-2.5 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-[#4F8EF7] transition-colors resize-none" />
+                  className="w-full bg-slate-100 border border-slate-300 rounded-lg px-4 py-2.5 text-sm text-[#0F172A] placeholder-slate-400 focus:outline-none focus:border-[#4F8EF7] transition-colors resize-none" />
                 <div className="flex items-center justify-between">
-                  <span className="text-xs text-gray-500">{resumeData.summary.length} / 300 chars</span>
+                  <span className="text-xs text-[#64748B]">{resumeData.summary.length} / 300 chars</span>
                   <button onClick={() => enhanceSection('summary', resumeData.summary)}
                     disabled={enhancing === 'summary'}
                     style={{ background: 'rgba(167,139,250,0.1)', border: '1px solid rgba(167,139,250,0.2)', color: '#A78BFA', borderRadius: '8px', padding: '6px 14px', fontSize: '13px' }}
@@ -441,47 +441,47 @@ export const ResumeBuilder: React.FC = () => {
             {id === 'experience' && (
               <div className="space-y-4">
                 {resumeData.experience.map((exp, idx) => (
-                  <div key={idx} style={{ background: 'rgba(255,255,255,0.02)', border: '1px solid rgba(255,255,255,0.06)', borderRadius: '10px', padding: '16px', marginBottom: '12px' }} className="relative">
+                  <div key={idx} style={{ background: 'rgba(15,23,42,0.03)', border: '1px solid rgba(15,23,42,0.08)', borderRadius: '10px', padding: '16px', marginBottom: '12px' }} className="relative">
                     <button onClick={() => removeExperience(idx)}
-                      className="absolute top-3 right-3 p-1 rounded-md text-gray-500 hover:text-red-400 hover:bg-red-500/10 cursor-pointer transition-colors">
+                      className="absolute top-3 right-3 p-1 rounded-md text-[#64748B] hover:text-red-400 hover:bg-red-500/10 cursor-pointer transition-colors">
                       <X size={14} />
                     </button>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-3">
                       <input type="text" placeholder="Job Title" value={exp.title}
                         onChange={e => updateExperience(idx, 'title', e.target.value)}
-                        className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-2 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-[#4F8EF7] transition-colors" />
+                        className="w-full bg-slate-100 border border-slate-300 rounded-lg px-4 py-2 text-sm text-[#0F172A] placeholder-slate-400 focus:outline-none focus:border-[#4F8EF7] transition-colors" />
                       <input type="text" placeholder="Company" value={exp.company}
                         onChange={e => updateExperience(idx, 'company', e.target.value)}
-                        className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-2 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-[#4F8EF7] transition-colors" />
+                        className="w-full bg-slate-100 border border-slate-300 rounded-lg px-4 py-2 text-sm text-[#0F172A] placeholder-slate-400 focus:outline-none focus:border-[#4F8EF7] transition-colors" />
                     </div>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-3">
                       <div className="flex gap-2">
                         <input type="text" placeholder="Start Date (e.g. Jan 2020)" value={exp.startDate}
                           onChange={e => updateExperience(idx, 'startDate', e.target.value)}
-                          className="flex-1 bg-white/5 border border-white/10 rounded-lg px-4 py-2 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-[#4F8EF7] transition-colors" />
+                          className="flex-1 bg-slate-100 border border-slate-300 rounded-lg px-4 py-2 text-sm text-[#0F172A] placeholder-slate-400 focus:outline-none focus:border-[#4F8EF7] transition-colors" />
                         <div className="flex-1 flex gap-2 items-center">
                           <input type="text" placeholder="End Date" value={exp.currentlyWorking ? '' : exp.endDate}
                             disabled={exp.currentlyWorking}
                             onChange={e => updateExperience(idx, 'endDate', e.target.value)}
-                            className="flex-1 bg-white/5 border border-white/10 rounded-lg px-4 py-2 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-[#4F8EF7] transition-colors disabled:opacity-40" />
+                            className="flex-1 bg-slate-100 border border-slate-300 rounded-lg px-4 py-2 text-sm text-[#0F172A] placeholder-slate-400 focus:outline-none focus:border-[#4F8EF7] transition-colors disabled:opacity-40" />
                         </div>
                       </div>
                       <div className="flex items-center gap-2">
                         <input type="text" placeholder="Location" value={exp.location}
                           onChange={e => updateExperience(idx, 'location', e.target.value)}
-                          className="flex-1 bg-white/5 border border-white/10 rounded-lg px-4 py-2 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-[#4F8EF7] transition-colors" />
+                          className="flex-1 bg-slate-100 border border-slate-300 rounded-lg px-4 py-2 text-sm text-[#0F172A] placeholder-slate-400 focus:outline-none focus:border-[#4F8EF7] transition-colors" />
                       </div>
                     </div>
-                    <label className="flex items-center gap-2 text-xs text-gray-400 mb-3 cursor-pointer">
+                    <label className="flex items-center gap-2 text-xs text-[#64748B] mb-3 cursor-pointer">
                       <input type="checkbox" checked={exp.currentlyWorking}
                         onChange={e => updateExperience(idx, 'currentlyWorking', e.target.checked)}
-                        className="rounded border-gray-600 bg-white/5 accent-[#4F8EF7]" />
+                        className="rounded border-slate-400 bg-slate-100 accent-[#4F8EF7]" />
                       Currently working here
                     </label>
                     <textarea placeholder="Describe your responsibilities and achievements..."
                       rows={3} value={exp.responsibilities}
                       onChange={e => updateExperience(idx, 'responsibilities', e.target.value)}
-                      className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-2 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-[#4F8EF7] transition-colors resize-none mb-3" />
+                      className="w-full bg-slate-100 border border-slate-300 rounded-lg px-4 py-2 text-sm text-[#0F172A] placeholder-slate-400 focus:outline-none focus:border-[#4F8EF7] transition-colors resize-none mb-3" />
                     <button onClick={() => enhanceSection('experience-bullets', exp.responsibilities)}
                       disabled={enhancing === `exp-${idx}`}
                       style={{ background: 'rgba(167,139,250,0.1)', border: '1px solid rgba(167,139,250,0.2)', color: '#A78BFA', borderRadius: '8px', padding: '6px 14px', fontSize: '13px' }}
@@ -501,26 +501,26 @@ export const ResumeBuilder: React.FC = () => {
             {id === 'education' && (
               <div className="space-y-4">
                 {resumeData.education.map((edu, idx) => (
-                  <div key={idx} style={{ background: 'rgba(255,255,255,0.02)', border: '1px solid rgba(255,255,255,0.06)', borderRadius: '10px', padding: '16px', marginBottom: '12px' }} className="relative">
+                  <div key={idx} style={{ background: 'rgba(15,23,42,0.03)', border: '1px solid rgba(15,23,42,0.08)', borderRadius: '10px', padding: '16px', marginBottom: '12px' }} className="relative">
                     <button onClick={() => removeEducation(idx)}
-                      className="absolute top-3 right-3 p-1 rounded-md text-gray-500 hover:text-red-400 hover:bg-red-500/10 cursor-pointer transition-colors">
+                      className="absolute top-3 right-3 p-1 rounded-md text-[#64748B] hover:text-red-400 hover:bg-red-500/10 cursor-pointer transition-colors">
                       <X size={14} />
                     </button>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-3">
                       <input type="text" placeholder="Degree (e.g. B.S. Computer Science)" value={edu.degree}
                         onChange={e => updateEducation(idx, 'degree', e.target.value)}
-                        className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-2 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-[#4F8EF7] transition-colors" />
+                        className="w-full bg-slate-100 border border-slate-300 rounded-lg px-4 py-2 text-sm text-[#0F172A] placeholder-slate-400 focus:outline-none focus:border-[#4F8EF7] transition-colors" />
                       <input type="text" placeholder="Institution" value={edu.institution}
                         onChange={e => updateEducation(idx, 'institution', e.target.value)}
-                        className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-2 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-[#4F8EF7] transition-colors" />
+                        className="w-full bg-slate-100 border border-slate-300 rounded-lg px-4 py-2 text-sm text-[#0F172A] placeholder-slate-400 focus:outline-none focus:border-[#4F8EF7] transition-colors" />
                     </div>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                       <input type="text" placeholder="Graduation Year" value={edu.year}
                         onChange={e => updateEducation(idx, 'year', e.target.value)}
-                        className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-2 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-[#4F8EF7] transition-colors" />
+                        className="w-full bg-slate-100 border border-slate-300 rounded-lg px-4 py-2 text-sm text-[#0F172A] placeholder-slate-400 focus:outline-none focus:border-[#4F8EF7] transition-colors" />
                       <input type="text" placeholder="GPA / Percentage (optional)" value={edu.gpa}
                         onChange={e => updateEducation(idx, 'gpa', e.target.value)}
-                        className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-2 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-[#4F8EF7] transition-colors" />
+                        className="w-full bg-slate-100 border border-slate-300 rounded-lg px-4 py-2 text-sm text-[#0F172A] placeholder-slate-400 focus:outline-none focus:border-[#4F8EF7] transition-colors" />
                     </div>
                   </div>
                 ))}
@@ -535,7 +535,7 @@ export const ResumeBuilder: React.FC = () => {
               <div className="space-y-4">
                 <div className="flex flex-wrap gap-2 mb-3">
                   {resumeData.skills.map(s => (
-                    <span key={s} style={{ background: 'rgba(79,142,247,0.12)', border: '1px solid rgba(79,142,247,0.25)', color: '#FFFFFF', borderRadius: '20px', padding: '4px 10px', fontSize: '13px' }}
+                    <span key={s} style={{ background: 'rgba(79,142,247,0.12)', border: '1px solid rgba(79,142,247,0.25)', color: '#0F172A', borderRadius: '20px', padding: '4px 10px', fontSize: '13px' }}
                       className="flex items-center gap-1.5">
                       {s}
                       <button onClick={() => removeSkill(s)} className="hover:text-red-400 cursor-pointer transition-colors">
@@ -548,7 +548,7 @@ export const ResumeBuilder: React.FC = () => {
                   <input type="text" placeholder="Type a skill, press Enter" value={skillInput}
                     onChange={e => setSkillInput(e.target.value)}
                     onKeyDown={e => { if (e.key === 'Enter') { e.preventDefault(); addSkill(skillInput); } }}
-                    className="flex-1 bg-white/5 border border-white/10 rounded-lg px-4 py-2.5 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-[#4F8EF7] transition-colors" />
+                    className="flex-1 bg-slate-100 border border-slate-300 rounded-lg px-4 py-2.5 text-sm text-[#0F172A] placeholder-slate-400 focus:outline-none focus:border-[#4F8EF7] transition-colors" />
                 </div>
                 {resumeData.targetRole && (
                   <div className="space-y-2">
@@ -560,11 +560,11 @@ export const ResumeBuilder: React.FC = () => {
                     </button>
                     {suggestedSkills.length > 0 && (
                       <div className="flex flex-wrap items-center gap-2 pt-1">
-                        <span className="text-xs text-gray-500">Click to add:</span>
+                        <span className="text-xs text-[#64748B]">Click to add:</span>
                         {suggestedSkills.map(s => (
                           <span key={s} onClick={() => { if (!resumeData.skills.includes(s)) { setResumeData(prev => ({ ...prev, skills: [...prev.skills, s] })); } }}
-                            style={{ background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,255,255,0.1)', color: '#9CA3AF', borderRadius: '20px', padding: '3px 10px', fontSize: '12px' }}
-                            className="cursor-pointer transition-colors hover:bg-white/10 hover:text-white">
+                            style={{ background: 'rgba(15,23,42,0.05)', border: '1px solid rgba(15,23,42,0.14)', color: '#64748B', borderRadius: '20px', padding: '3px 10px', fontSize: '12px' }}
+                            className="cursor-pointer transition-colors hover:bg-slate-200 hover:text-[#0F172A]">
                             {s}
                           </span>
                         ))}
@@ -577,25 +577,25 @@ export const ResumeBuilder: React.FC = () => {
             {id === 'projects' && (
               <div className="space-y-4">
                 {resumeData.projects.map((proj, idx) => (
-                  <div key={idx} style={{ background: 'rgba(255,255,255,0.02)', border: '1px solid rgba(255,255,255,0.06)', borderRadius: '10px', padding: '16px', marginBottom: '12px' }} className="relative">
+                  <div key={idx} style={{ background: 'rgba(15,23,42,0.03)', border: '1px solid rgba(15,23,42,0.08)', borderRadius: '10px', padding: '16px', marginBottom: '12px' }} className="relative">
                     <button onClick={() => removeProject(idx)}
-                      className="absolute top-3 right-3 p-1 rounded-md text-gray-500 hover:text-red-400 hover:bg-red-500/10 cursor-pointer transition-colors">
+                      className="absolute top-3 right-3 p-1 rounded-md text-[#64748B] hover:text-red-400 hover:bg-red-500/10 cursor-pointer transition-colors">
                       <X size={14} />
                     </button>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-3">
                       <input type="text" placeholder="Project Name" value={proj.name}
                         onChange={e => updateProject(idx, 'name', e.target.value)}
-                        className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-2 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-[#4F8EF7] transition-colors" />
+                        className="w-full bg-slate-100 border border-slate-300 rounded-lg px-4 py-2 text-sm text-[#0F172A] placeholder-slate-400 focus:outline-none focus:border-[#4F8EF7] transition-colors" />
                       <input type="text" placeholder="URL (optional)" value={proj.url}
                         onChange={e => updateProject(idx, 'url', e.target.value)}
-                        className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-2 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-[#4F8EF7] transition-colors" />
+                        className="w-full bg-slate-100 border border-slate-300 rounded-lg px-4 py-2 text-sm text-[#0F172A] placeholder-slate-400 focus:outline-none focus:border-[#4F8EF7] transition-colors" />
                     </div>
                     <textarea placeholder="Brief description of the project..." rows={2} value={proj.description}
                       onChange={e => updateProject(idx, 'description', e.target.value)}
-                      className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-2 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-[#4F8EF7] transition-colors resize-none mb-3" />
+                      className="w-full bg-slate-100 border border-slate-300 rounded-lg px-4 py-2 text-sm text-[#0F172A] placeholder-slate-400 focus:outline-none focus:border-[#4F8EF7] transition-colors resize-none mb-3" />
                     <div className="flex flex-wrap gap-2 mb-3">
                       {proj.technologies.map(t => (
-                        <span key={t} style={{ background: 'rgba(79,142,247,0.12)', border: '1px solid rgba(79,142,247,0.25)', color: '#FFFFFF', borderRadius: '20px', padding: '2px 8px', fontSize: '12px' }}
+                        <span key={t} style={{ background: 'rgba(79,142,247,0.12)', border: '1px solid rgba(79,142,247,0.25)', color: '#0F172A', borderRadius: '20px', padding: '2px 8px', fontSize: '12px' }}
                           className="flex items-center gap-1">
                           {t}
                           <button onClick={() => removeProjectTech(idx, t)} className="hover:text-red-400 cursor-pointer">
@@ -606,7 +606,7 @@ export const ResumeBuilder: React.FC = () => {
                     </div>
                     <input type="text" placeholder="Add technology, press Enter"
                       onKeyDown={e => { if (e.key === 'Enter') { e.preventDefault(); addProjectTech(idx, (e.target as HTMLInputElement).value); (e.target as HTMLInputElement).value = ''; } }}
-                      className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-2 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-[#4F8EF7] transition-colors mb-3" />
+                      className="w-full bg-slate-100 border border-slate-300 rounded-lg px-4 py-2 text-sm text-[#0F172A] placeholder-slate-400 focus:outline-none focus:border-[#4F8EF7] transition-colors mb-3" />
                     <button onClick={() => enhanceSection('project-description', proj.description)}
                       disabled={enhancing === `proj-${idx}`}
                       style={{ background: 'rgba(167,139,250,0.1)', border: '1px solid rgba(167,139,250,0.2)', color: '#A78BFA', borderRadius: '8px', padding: '6px 14px', fontSize: '13px' }}
@@ -626,22 +626,22 @@ export const ResumeBuilder: React.FC = () => {
             {id === 'certifications' && (
               <div className="space-y-4">
                 {resumeData.certifications.map((cert, idx) => (
-                  <div key={idx} style={{ background: 'rgba(255,255,255,0.02)', border: '1px solid rgba(255,255,255,0.06)', borderRadius: '10px', padding: '16px', marginBottom: '12px' }} className="relative">
+                  <div key={idx} style={{ background: 'rgba(15,23,42,0.03)', border: '1px solid rgba(15,23,42,0.08)', borderRadius: '10px', padding: '16px', marginBottom: '12px' }} className="relative">
                     <button onClick={() => removeCertification(idx)}
-                      className="absolute top-3 right-3 p-1 rounded-md text-gray-500 hover:text-red-400 hover:bg-red-500/10 cursor-pointer transition-colors">
+                      className="absolute top-3 right-3 p-1 rounded-md text-[#64748B] hover:text-red-400 hover:bg-red-500/10 cursor-pointer transition-colors">
                       <X size={14} />
                     </button>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-3">
                       <input type="text" placeholder="Certification Name" value={cert.name}
                         onChange={e => updateCertification(idx, 'name', e.target.value)}
-                        className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-2 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-[#4F8EF7] transition-colors" />
+                        className="w-full bg-slate-100 border border-slate-300 rounded-lg px-4 py-2 text-sm text-[#0F172A] placeholder-slate-400 focus:outline-none focus:border-[#4F8EF7] transition-colors" />
                       <input type="text" placeholder="Issuer" value={cert.issuer}
                         onChange={e => updateCertification(idx, 'issuer', e.target.value)}
-                        className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-2 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-[#4F8EF7] transition-colors" />
+                        className="w-full bg-slate-100 border border-slate-300 rounded-lg px-4 py-2 text-sm text-[#0F172A] placeholder-slate-400 focus:outline-none focus:border-[#4F8EF7] transition-colors" />
                     </div>
                     <input type="text" placeholder="Year" value={cert.year}
                       onChange={e => updateCertification(idx, 'year', e.target.value)}
-                      className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-2 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-[#4F8EF7] transition-colors" />
+                      className="w-full bg-slate-100 border border-slate-300 rounded-lg px-4 py-2 text-sm text-[#0F172A] placeholder-slate-400 focus:outline-none focus:border-[#4F8EF7] transition-colors" />
                   </div>
                 ))}
                 <button onClick={addCertification}
@@ -781,19 +781,19 @@ export const ResumeBuilder: React.FC = () => {
             <span className="text-sm font-semibold text-[#A78BFA]">AI Enhancement</span>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
-            <div className="bg-white/5 rounded-lg p-3">
-              <div className="text-xs text-gray-500 mb-1">Original</div>
-              <div className="text-sm text-gray-400 line-through opacity-60">{enhanceResult.original}</div>
+            <div className="bg-slate-100 rounded-lg p-3">
+              <div className="text-xs text-[#64748B] mb-1">Original</div>
+              <div className="text-sm text-[#64748B] line-through opacity-60">{enhanceResult.original}</div>
             </div>
             <div className="bg-[rgba(167,139,250,0.05)] rounded-lg p-3 border border-[rgba(167,139,250,0.1)]">
               <div className="text-xs text-[#A78BFA] mb-1">Enhanced</div>
-              <div className="text-sm text-white">{enhanceResult.enhanced}</div>
+              <div className="text-sm text-[#0F172A]">{enhanceResult.enhanced}</div>
             </div>
           </div>
           {enhanceResult.changes.length > 0 && (
             <div className="mb-4">
-              <div className="text-xs text-gray-500 mb-1">Changes made:</div>
-              <ul className="text-xs text-gray-400 space-y-0.5 list-disc list-inside">
+              <div className="text-xs text-[#64748B] mb-1">Changes made:</div>
+              <ul className="text-xs text-[#64748B] space-y-0.5 list-disc list-inside">
                 {enhanceResult.changes.map((c, i) => <li key={i}>{c}</li>)}
               </ul>
             </div>
@@ -804,20 +804,20 @@ export const ResumeBuilder: React.FC = () => {
               <Check size={14} /> Use Enhanced
             </button>
             <button onClick={dismissEnhancement}
-              className="px-4 py-2 bg-white/5 hover:bg-white/10 text-gray-300 text-sm rounded-lg cursor-pointer transition-colors">
+              className="px-4 py-2 bg-slate-100 hover:bg-slate-200 text-[#64748B] text-sm rounded-lg cursor-pointer transition-colors">
               Keep Original
             </button>
           </div>
         </motion.div>
       )}
 
-      <div className="md:hidden flex mb-4 border-b border-white/5">
+      <div className="md:hidden flex mb-4 border-b border-slate-200">
         <button onClick={() => setMobileTab('edit')}
-          className={`flex-1 pb-3 text-sm font-medium cursor-pointer transition-colors ${mobileTab === 'edit' ? 'text-[#4F8EF7] border-b-2 border-[#4F8EF7]' : 'text-gray-500'}`}>
+          className={`flex-1 pb-3 text-sm font-medium cursor-pointer transition-colors ${mobileTab === 'edit' ? 'text-[#4F8EF7] border-b-2 border-[#4F8EF7]' : 'text-[#64748B]'}`}>
           ✏ Edit
         </button>
         <button onClick={() => setMobileTab('preview')}
-          className={`flex-1 pb-3 text-sm font-medium cursor-pointer transition-colors ${mobileTab === 'preview' ? 'text-[#4F8EF7] border-b-2 border-[#4F8EF7]' : 'text-gray-500'}`}>
+          className={`flex-1 pb-3 text-sm font-medium cursor-pointer transition-colors ${mobileTab === 'preview' ? 'text-[#4F8EF7] border-b-2 border-[#4F8EF7]' : 'text-[#64748B]'}`}>
           👁 Preview
         </button>
       </div>
@@ -825,12 +825,12 @@ export const ResumeBuilder: React.FC = () => {
       <div className="flex flex-col md:flex-row gap-6">
         {/* Left: Form */}
         <div className={`${mobileTab === 'preview' ? 'hidden md:block' : 'block'} md:w-[55%]`}>
-          <div className="sticky top-24 max-h-[calc(100vh-8rem)] overflow-y-auto" style={{ background: '#111827', borderRadius: '16px', padding: '24px' }}>
+          <div className="sticky top-24 max-h-[calc(100vh-8rem)] overflow-y-auto" style={{ background: '#FFFFFF', borderRadius: '16px', padding: '24px' }}>
             <div className="flex items-center justify-between mb-4">
-              <h2 className="text-lg font-bold font-syne text-white flex items-center gap-2">
+              <h2 className="text-lg font-bold font-syne text-[#0F172A] flex items-center gap-2">
                 <FileEdit size={18} className="text-[#4F8EF7]" /> Resume Builder
               </h2>
-              <span className="text-xs text-gray-500">{sections.filter(s => s.id !== 'personal' && s.id !== 'summary').reduce((count, s) => {
+              <span className="text-xs text-[#64748B]">{sections.filter(s => s.id !== 'personal' && s.id !== 'summary').reduce((count, s) => {
                 const arr = resumeData[s.id as keyof ResumeData];
                 return count + (Array.isArray(arr) ? arr.length : 0);
               }, 0)} items</span>
@@ -841,16 +841,16 @@ export const ResumeBuilder: React.FC = () => {
               const isActive = activeSection === sec.id;
               const isOptional = sec.id === 'projects' || sec.id === 'certifications';
               return (
-                <div key={sec.id} className="mb-2 border border-white/5 rounded-xl overflow-hidden">
+                <div key={sec.id} className="mb-2 border border-slate-200 rounded-xl overflow-hidden">
                   <button onClick={() => toggleSection(sec.id)}
-                    className="w-full flex items-center justify-between px-4 py-3 bg-white/[0.02] hover:bg-white/[0.04] cursor-pointer transition-colors text-left">
+                    className="w-full flex items-center justify-between px-4 py-3 bg-slate-50 hover:bg-slate-100 cursor-pointer transition-colors text-left">
                     <div className="flex items-center gap-2.5">
-                      <Icon size={16} className={isActive ? 'text-[#4F8EF7]' : 'text-gray-500'} />
-                      <span className="text-sm font-medium text-white">{sec.label}</span>
-                      {isOptional && <span className="text-[10px] text-gray-500 font-normal">(Optional)</span>}
+                      <Icon size={16} className={isActive ? 'text-[#4F8EF7]' : 'text-[#64748B]'} />
+                      <span className="text-sm font-medium text-[#0F172A]">{sec.label}</span>
+                      {isOptional && <span className="text-[10px] text-[#64748B] font-normal">(Optional)</span>}
                     </div>
                     <motion.div animate={{ rotate: isActive ? 180 : 0 }} transition={{ duration: 0.2 }}>
-                      <ChevronDown size={16} className="text-gray-500" />
+                      <ChevronDown size={16} className="text-[#64748B]" />
                     </motion.div>
                   </button>
                   {accordionContent(sec.id)}
@@ -858,12 +858,12 @@ export const ResumeBuilder: React.FC = () => {
               );
             })}
 
-            <div className="mt-6 space-y-4 pt-4 border-t border-white/5">
+            <div className="mt-6 space-y-4 pt-4 border-t border-slate-200">
               <div>
-                <label className="text-xs text-gray-500 block mb-1.5">Target Role (for AI enhancement)</label>
+                <label className="text-xs text-[#64748B] block mb-1.5">Target Role (for AI enhancement)</label>
                 <input type="text" placeholder="e.g. Product Manager" value={resumeData.targetRole}
                   onChange={e => updateField('targetRole', e.target.value)}
-                  className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-2.5 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-[#4F8EF7] transition-colors" />
+                  className="w-full bg-slate-100 border border-slate-300 rounded-lg px-4 py-2.5 text-sm text-[#0F172A] placeholder-slate-400 focus:outline-none focus:border-[#4F8EF7] transition-colors" />
               </div>
               <button onClick={downloadPDF} disabled={downloading}
                 className="w-full py-3 rounded-xl text-sm font-semibold text-white flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 transition-all hover:opacity-90"
@@ -872,7 +872,7 @@ export const ResumeBuilder: React.FC = () => {
                 {downloading ? 'Generating PDF...' : 'Download PDF'}
               </button>
               <button onClick={analyzeResume} disabled={analyzing}
-                className="w-full py-3 rounded-xl text-sm font-semibold flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 transition-all border border-white/10 text-gray-300 hover:bg-white/5">
+                className="w-full py-3 rounded-xl text-sm font-semibold flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 transition-all border border-slate-300 text-[#64748B] hover:bg-slate-100">
                 {analyzing ? <Loader2 size={16} className="animate-spin" /> : <FileEdit size={16} />}
                 {analyzing ? 'Analyzing...' : 'Analyze This Resume'}
               </button>
@@ -885,16 +885,16 @@ export const ResumeBuilder: React.FC = () => {
           <div className="sticky top-24">
             <div className="flex items-center justify-between mb-4">
               <div className="flex items-center gap-2">
-                <span className="text-xs text-gray-500">Template:</span>
+                <span className="text-xs text-[#64748B]">Template:</span>
                 {Object.keys(templates).map(t => (
                   <button key={t} onClick={() => setActiveTemplate(t)}
-                    className={`px-3 py-1.5 text-xs rounded-lg font-medium cursor-pointer transition-all ${activeTemplate === t ? 'text-white border border-[#4F8EF7] bg-[#4F8EF7]/10' : 'text-gray-500 border border-white/5 hover:border-white/20'}`}>
+                    className={`px-3 py-1.5 text-xs rounded-lg font-medium cursor-pointer transition-all ${activeTemplate === t ? 'text-[#4F8EF7] border border-[#4F8EF7] bg-[#4F8EF7]/10' : 'text-[#64748B] border border-slate-200 hover:border-slate-300'}`}>
                     {t.charAt(0).toUpperCase() + t.slice(1)}
                   </button>
                 ))}
               </div>
               <button onClick={() => window.print()}
-                className="flex items-center gap-1.5 text-xs text-gray-500 hover:text-white transition-colors cursor-pointer">
+                className="flex items-center gap-1.5 text-xs text-[#64748B] hover:text-[#0F172A] transition-colors cursor-pointer">
                 <Printer size={14} /> Print Preview
               </button>
             </div>
@@ -902,7 +902,7 @@ export const ResumeBuilder: React.FC = () => {
             <div style={{
               background: '#FFFFFF',
               borderRadius: '12px',
-              boxShadow: '0 20px 60px rgba(0,0,0,0.5)',
+              boxShadow: '0 20px 60px rgba(15,23,42,0.12)',
               padding: '40px',
               overflowY: 'auto',
               maxHeight: 'calc(100vh - 12rem)'
@@ -913,8 +913,8 @@ export const ResumeBuilder: React.FC = () => {
             {!previewData.personalInfo.name && !previewData.summary && previewData.experience.length === 0 && (
               <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
                 <div className="text-center">
-                  <Eye size={32} className="text-gray-400 mx-auto mb-2" />
-                  <p className="text-xs text-gray-500">Start filling in your details to see a live preview</p>
+                  <Eye size={32} className="text-[#64748B] mx-auto mb-2" />
+                  <p className="text-xs text-[#64748B]">Start filling in your details to see a live preview</p>
                 </div>
               </div>
             )}

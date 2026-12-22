@@ -78,14 +78,14 @@ export const JobScraper: React.FC<JobScraperProps> = ({ onJobExtracted }) => {
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '12px' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
           <Link2 size={16} color="#4F8EF7" />
-          <span style={{ fontFamily: 'Inter, sans-serif', fontSize: '14px', color: '#FFFFFF', fontWeight: 500 }}>
+          <span style={{ fontFamily: 'Inter, sans-serif', fontSize: '14px', color: '#0F172A', fontWeight: 500 }}>
             Auto-fill from Job URL
           </span>
         </div>
         <span
           style={{
             background: 'rgba(156,163,175,0.1)',
-            color: '#9CA3AF',
+            color: '#64748B',
             borderRadius: '20px',
             padding: '2px 8px',
             fontSize: '11px',
@@ -109,20 +109,20 @@ export const JobScraper: React.FC<JobScraperProps> = ({ onJobExtracted }) => {
         >
           <CheckCircle size={24} color="#10B981" style={{ flexShrink: 0 }} />
           <div style={{ flex: 1, minWidth: 0 }}>
-            <div style={{ fontSize: '14px', color: '#FFFFFF', fontWeight: 500, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+            <div style={{ fontSize: '14px', color: '#0F172A', fontWeight: 500, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
               {extracted.company && extracted.jobTitle
                 ? `${extracted.company} · ${extracted.jobTitle}`
                 : extracted.jobTitle || extracted.company || 'Job extracted'}
             </div>
             {extracted.location && (
-              <div style={{ fontSize: '12px', color: '#9CA3AF', marginTop: '2px' }}>{extracted.location}</div>
+              <div style={{ fontSize: '12px', color: '#64748B', marginTop: '2px' }}>{extracted.location}</div>
             )}
           </div>
           <button
             onClick={handleReset}
             style={{
-              border: '1px solid rgba(255,255,255,0.15)',
-              color: '#9CA3AF',
+              border: '1px solid rgba(15,23,42,0.2)',
+              color: '#64748B',
               borderRadius: '8px',
               padding: '6px 12px',
               fontSize: '12px',
@@ -147,11 +147,11 @@ export const JobScraper: React.FC<JobScraperProps> = ({ onJobExtracted }) => {
               disabled={isLoading}
               style={{
                 flex: 1,
-                background: '#1F2937',
-                border: '1px solid #374151',
+                background: '#FFFFFF',
+                border: '1px solid #CBD5E1',
                 borderRadius: '10px',
                 padding: '10px 14px',
-                color: '#F9FAFB',
+                color: '#0F172A',
                 fontSize: '14px',
                 outline: 'none',
                 opacity: isLoading ? 0.5 : 1,
@@ -185,7 +185,7 @@ export const JobScraper: React.FC<JobScraperProps> = ({ onJobExtracted }) => {
           </div>
 
           {isLoading && (
-            <div style={{ marginTop: '12px', height: '3px', background: 'rgba(255,255,255,0.08)', borderRadius: '2px', overflow: 'hidden', position: 'relative' }}>
+            <div style={{ marginTop: '12px', height: '3px', background: 'rgba(15,23,42,0.1)', borderRadius: '2px', overflow: 'hidden', position: 'relative' }}>
               <div
                 style={{
                   height: '100%',
@@ -217,7 +217,7 @@ export const JobScraper: React.FC<JobScraperProps> = ({ onJobExtracted }) => {
                 <div className="flex items-center justify-between gap-3">
                   <span>⚠ Couldn't extract from this URL. Please enter the job role manually below.</span>
                   <button onClick={handleExtract} disabled={isLoading}
-                    className="text-xs font-semibold px-3 py-1 rounded-lg bg-white/10 hover:bg-white/20 cursor-pointer disabled:opacity-50 transition-colors whitespace-nowrap">
+                    className="text-xs font-semibold px-3 py-1 rounded-lg bg-slate-200 hover:bg-slate-200 cursor-pointer disabled:opacity-50 transition-colors whitespace-nowrap">
                     {isLoading ? 'Retrying...' : 'Retry'}
                   </button>
                 </div>

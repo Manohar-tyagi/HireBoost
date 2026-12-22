@@ -108,7 +108,7 @@ export const LinkedInAnalyzer: React.FC = () => {
     if (s === 'All-Star') return { color: '#F59E0B', bg: 'rgba(245,158,11,0.15)' };
     if (s === 'Expert') return { color: '#4F8EF7', bg: 'rgba(79,142,247,0.15)' };
     if (s === 'Intermediate') return { color: '#F59E0B', bg: 'rgba(245,158,11,0.15)' };
-    return { color: '#9CA3AF', bg: 'rgba(156,163,175,0.15)' };
+    return { color: '#64748B', bg: 'rgba(156,163,175,0.15)' };
   };
 
   const hookConfig = (h: string) => {
@@ -120,7 +120,7 @@ export const LinkedInAnalyzer: React.FC = () => {
   const impactColor = (imp: string) => {
     if (imp === 'High') return { color: '#10B981', bg: 'rgba(16,185,129,0.15)' };
     if (imp === 'Medium') return { color: '#4F8EF7', bg: 'rgba(79,142,247,0.15)' };
-    return { color: '#9CA3AF', bg: 'rgba(156,163,175,0.15)' };
+    return { color: '#64748B', bg: 'rgba(156,163,175,0.15)' };
   };
 
   const renderStars = (score: number) => {
@@ -140,22 +140,22 @@ export const LinkedInAnalyzer: React.FC = () => {
         {!isAnalyzing && !data && !error && (
           <motion.div key="input" initial={{ opacity: 0, y: 15 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -15 }} className="grid grid-cols-1 md:grid-cols-5 gap-8 items-start">
             <div className="md:col-span-2 space-y-4">
-              <h2 className="text-2xl md:text-3xl font-bold font-syne text-[#FFFFFF]">LinkedIn Profile Optimizer</h2>
-              <p className="text-[16px] text-[#9CA3AF] leading-relaxed">Get found by recruiters for your target role</p>
+              <h2 className="text-2xl md:text-3xl font-bold font-syne text-[#0F172A]">LinkedIn Profile Optimizer</h2>
+              <p className="text-[16px] text-[#64748B] leading-relaxed">Get found by recruiters for your target role</p>
             </div>
-            <div className="md:col-span-3 bg-[#111827] border border-white/5 rounded-2xl p-7 space-y-5">
+            <div className="md:col-span-3 bg-[#FFFFFF] border border-slate-200 rounded-2xl p-7 space-y-5">
               {/* Inner tabs */}
-              <div style={{ display: 'flex', gap: '0', background: 'rgba(255,255,255,0.04)', borderRadius: '10px', padding: '4px' }}>
+              <div style={{ display: 'flex', gap: '0', background: 'rgba(15,23,42,0.05)', borderRadius: '10px', padding: '4px' }}>
                 <button onClick={() => setTab('paste')}
                   style={{ flex: 1, padding: '8px 16px', borderRadius: '8px', border: 'none', fontSize: '14px', fontWeight: 500, cursor: 'pointer',
-                    background: tab === 'paste' ? '#1F2937' : 'transparent', color: tab === 'paste' ? '#FFFFFF' : '#9CA3AF',
-                    boxShadow: tab === 'paste' ? '0 1px 4px rgba(0,0,0,0.3)' : 'none' }}>
+                    background: tab === 'paste' ? '#F1F5F9' : 'transparent', color: tab === 'paste' ? '#0F172A' : '#64748B',
+                    boxShadow: tab === 'paste' ? '0 1px 4px rgba(15,23,42,0.08)' : 'none' }}>
                   Paste Profile Text
                 </button>
                 <button onClick={() => setTab('manual')}
                   style={{ flex: 1, padding: '8px 16px', borderRadius: '8px', border: 'none', fontSize: '14px', fontWeight: 500, cursor: 'pointer',
-                    background: tab === 'manual' ? '#1F2937' : 'transparent', color: tab === 'manual' ? '#FFFFFF' : '#9CA3AF',
-                    boxShadow: tab === 'manual' ? '0 1px 4px rgba(0,0,0,0.3)' : 'none' }}>
+                    background: tab === 'manual' ? '#F1F5F9' : 'transparent', color: tab === 'manual' ? '#0F172A' : '#64748B',
+                    boxShadow: tab === 'manual' ? '0 1px 4px rgba(15,23,42,0.08)' : 'none' }}>
                   Fill Manually
                 </button>
               </div>
@@ -163,8 +163,8 @@ export const LinkedInAnalyzer: React.FC = () => {
               {tab === 'paste' ? (
                 <>
                   <div style={{ background: 'rgba(79,142,247,0.06)', border: '1px solid rgba(79,142,247,0.15)', borderRadius: '10px', padding: '14px 16px', marginBottom: '16px' }}>
-                    <div style={{ fontSize: '13px', color: '#FFFFFF', fontWeight: 500, marginBottom: '8px' }}>How to copy your LinkedIn profile:</div>
-                    <div style={{ fontSize: '12px', color: '#9CA3AF', lineHeight: 1.8 }}>
+                    <div style={{ fontSize: '13px', color: '#0F172A', fontWeight: 500, marginBottom: '8px' }}>How to copy your LinkedIn profile:</div>
+                    <div style={{ fontSize: '12px', color: '#64748B', lineHeight: 1.8 }}>
                       <div>1. Go to your LinkedIn profile page</div>
                       <div>2. Press Ctrl+A to select all, then Ctrl+C to copy</div>
                       <div>3. Paste everything in the box below</div>
@@ -173,51 +173,51 @@ export const LinkedInAnalyzer: React.FC = () => {
                   <div className="space-y-2">
                     <textarea rows={8} placeholder="Paste your full LinkedIn profile text here..." value={profileText}
                       onChange={e => setProfileText(e.target.value)}
-                      className="w-full input-field text-sm" style={{ minHeight: '200px', background: '#1F2937', border: '1px solid #374151', borderRadius: '10px', padding: '12px', color: '#F9FAFB', fontSize: '14px' }} />
-                    <div style={{ textAlign: 'right', fontSize: '11px', color: '#9CA3AF' }}>{profileText.length} characters</div>
+                      className="w-full input-field text-sm" style={{ minHeight: '200px', background: '#FFFFFF', border: '1px solid #CBD5E1', borderRadius: '10px', padding: '12px', color: '#0F172A', fontSize: '14px' }} />
+                    <div style={{ textAlign: 'right', fontSize: '11px', color: '#64748B' }}>{profileText.length} characters</div>
                   </div>
                   <div className="space-y-2">
-                    <label className="block text-[13px] font-medium text-[#E5E7EB] uppercase tracking-wider">Target Job Role</label>
+                    <label className="block text-[13px] font-medium text-[#334155] uppercase tracking-wider">Target Job Role</label>
                     <input type="text" placeholder="e.g. Product Manager, Data Scientist" value={targetRole}
                       onChange={e => setTargetRole(e.target.value)}
                       className="w-full input-field text-sm" />
                   </div>
                   <button onClick={handleAnalyze} disabled={!profileText.trim() || !targetRole.trim()}
-                    className={`w-full h-12 text-sm font-bold tracking-wider uppercase rounded-xl flex items-center justify-center gap-2 cursor-pointer transition-all ${profileText.trim() && targetRole.trim() ? 'btn-primary' : 'opacity-40 bg-gray-800 text-gray-500 border border-white/5 cursor-not-allowed'}`}>
+                    className={`w-full h-12 text-sm font-bold tracking-wider uppercase rounded-xl flex items-center justify-center gap-2 cursor-pointer transition-all ${profileText.trim() && targetRole.trim() ? 'btn-primary' : 'opacity-40 bg-slate-200 text-[#64748B] border border-slate-200 cursor-not-allowed'}`}>
                     <Sparkles size={16} /> Analyze My Profile
                   </button>
                 </>
               ) : (
                 <div className="space-y-4">
                   <div className="space-y-2">
-                    <label className="block text-[13px] font-medium text-[#E5E7EB] uppercase tracking-wider">Current Headline</label>
+                    <label className="block text-[13px] font-medium text-[#334155] uppercase tracking-wider">Current Headline</label>
                     <input type="text" placeholder="e.g. Senior Software Engineer at Google" value={manualHeadline}
                       onChange={e => setManualHeadline(e.target.value)} className="w-full input-field text-sm" />
                   </div>
                   <div className="space-y-2">
-                    <label className="block text-[13px] font-medium text-[#E5E7EB] uppercase tracking-wider">About / Summary</label>
+                    <label className="block text-[13px] font-medium text-[#334155] uppercase tracking-wider">About / Summary</label>
                     <textarea rows={4} placeholder="Your LinkedIn About section..." value={manualAbout}
                       onChange={e => setManualAbout(e.target.value)} className="w-full input-field text-sm" />
                   </div>
                   <div className="grid grid-cols-2 gap-4">
                     <div className="space-y-2">
-                      <label className="block text-[13px] font-medium text-[#E5E7EB] uppercase tracking-wider">Most Recent Job Title</label>
+                      <label className="block text-[13px] font-medium text-[#334155] uppercase tracking-wider">Most Recent Job Title</label>
                       <input type="text" placeholder="e.g. Staff Engineer" value={manualJobTitle}
                         onChange={e => setManualJobTitle(e.target.value)} className="w-full input-field text-sm" />
                     </div>
                     <div className="space-y-2">
-                      <label className="block text-[13px] font-medium text-[#E5E7EB] uppercase tracking-wider">Target Role</label>
+                      <label className="block text-[13px] font-medium text-[#334155] uppercase tracking-wider">Target Role</label>
                       <input type="text" placeholder="e.g. Product Manager" value={manualTargetRole}
                         onChange={e => setManualTargetRole(e.target.value)} className="w-full input-field text-sm" />
                     </div>
                   </div>
                   <div className="space-y-2">
-                    <label className="block text-[13px] font-medium text-[#E5E7EB] uppercase tracking-wider">Most Recent Job Description</label>
+                    <label className="block text-[13px] font-medium text-[#334155] uppercase tracking-wider">Most Recent Job Description</label>
                     <textarea rows={3} placeholder="Describe your recent role..." value={manualJobDesc}
                       onChange={e => setManualJobDesc(e.target.value)} className="w-full input-field text-sm" />
                   </div>
                   <div className="space-y-2">
-                    <label className="block text-[13px] font-medium text-[#E5E7EB] uppercase tracking-wider">Your Top Skills</label>
+                    <label className="block text-[13px] font-medium text-[#334155] uppercase tracking-wider">Your Top Skills</label>
                     <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap', marginBottom: '8px' }}>
                       {manualSkills.map((sk, i) => (
                         <span key={i} style={{ display: 'inline-flex', alignItems: 'center', gap: '4px', background: 'rgba(79,142,247,0.15)', color: '#4F8EF7', borderRadius: '20px', padding: '4px 10px', fontSize: '12px' }}>
@@ -237,7 +237,7 @@ export const LinkedInAnalyzer: React.FC = () => {
                     </div>
                   </div>
                   <button onClick={handleAnalyze} disabled={!manualHeadline.trim() || !manualTargetRole.trim()}
-                    className={`w-full h-12 text-sm font-bold tracking-wider uppercase rounded-xl flex items-center justify-center gap-2 cursor-pointer transition-all ${manualHeadline.trim() && manualTargetRole.trim() ? 'btn-primary' : 'opacity-40 bg-gray-800 text-gray-500 border border-white/5 cursor-not-allowed'}`}>
+                    className={`w-full h-12 text-sm font-bold tracking-wider uppercase rounded-xl flex items-center justify-center gap-2 cursor-pointer transition-all ${manualHeadline.trim() && manualTargetRole.trim() ? 'btn-primary' : 'opacity-40 bg-slate-200 text-[#64748B] border border-slate-200 cursor-not-allowed'}`}>
                     <Sparkles size={16} /> Analyze My Profile
                   </button>
                 </div>
@@ -248,20 +248,20 @@ export const LinkedInAnalyzer: React.FC = () => {
 
         {isAnalyzing && (
           <motion.div key="loading" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
-            className="bg-[#111827] border border-white/5 rounded-2xl p-12 max-w-lg mx-auto flex flex-col items-center justify-center text-center space-y-6 min-h-[300px]">
+            className="bg-[#FFFFFF] border border-slate-200 rounded-2xl p-12 max-w-lg mx-auto flex flex-col items-center justify-center text-center space-y-6 min-h-[300px]">
             <div className="w-16 h-16 rounded-full bg-[#0EA5E9]/10 border border-[#0EA5E9]/20 flex items-center justify-center text-[#0EA5E9]">
               <Sparkles size={32} />
             </div>
             <div className="space-y-2">
-              <h3 className="text-lg font-bold font-syne text-[#F9FAFB]">Analyzing your LinkedIn presence...</h3>
-              <p className="text-xs text-[#9CA3AF] max-w-xs leading-relaxed">Scanning profile sections and optimizing for recruiter visibility.</p>
+              <h3 className="text-lg font-bold font-syne text-[#0F172A]">Analyzing your LinkedIn presence...</h3>
+              <p className="text-xs text-[#64748B] max-w-xs leading-relaxed">Scanning profile sections and optimizing for recruiter visibility.</p>
             </div>
-            <div style={{ width: '100%', height: '3px', background: 'rgba(255,255,255,0.08)', borderRadius: '2px', overflow: 'hidden' }}>
+            <div style={{ width: '100%', height: '3px', background: 'rgba(15,23,42,0.1)', borderRadius: '2px', overflow: 'hidden' }}>
               <div style={{ height: '100%', width: '40%', background: 'linear-gradient(90deg, transparent, #0EA5E9, #0284C7, transparent)', borderRadius: '2px', animation: 'shimmer 1.2s ease-in-out infinite' }} />
             </div>
             <div className="space-y-3 w-full">
               {[1,2,3].map(i => (
-                <div key={i} style={{ height: '60px', background: 'rgba(255,255,255,0.03)', borderRadius: '10px', animation: 'pulse 1.5s ease-in-out infinite' }} />
+                <div key={i} style={{ height: '60px', background: 'rgba(15,23,42,0.04)', borderRadius: '10px', animation: 'pulse 1.5s ease-in-out infinite' }} />
               ))}
             </div>
           </motion.div>
@@ -275,7 +275,7 @@ export const LinkedInAnalyzer: React.FC = () => {
             <button onClick={handleAnalyze} style={{ background: 'transparent', border: '1px solid rgba(245,158,11,0.3)', color: '#F59E0B', borderRadius: '8px', padding: '8px 20px', fontSize: '13px', fontWeight: 600, cursor: 'pointer', display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
               <RefreshCw size={14} /> Retry
             </button>
-            <button onClick={handleReset} style={{ display: 'block', margin: '12px auto 0', background: 'none', border: 'none', color: '#9CA3AF', fontSize: '13px', cursor: 'pointer' }}>Try a different profile</button>
+            <button onClick={handleReset} style={{ display: 'block', margin: '12px auto 0', background: 'none', border: 'none', color: '#64748B', fontSize: '13px', cursor: 'pointer' }}>Try a different profile</button>
           </motion.div>
         )}
 
@@ -284,18 +284,18 @@ export const LinkedInAnalyzer: React.FC = () => {
             {/* TOP SECTION: Score Header */}
             <div style={{ display: 'flex', gap: '16px', flexWrap: 'wrap' }}>
               <motion.div custom={0} variants={stagger} initial="initial" animate="animate"
-                style={{ flex: '1 1 200px', background: '#111827', border: '1px solid rgba(255,255,255,0.05)', borderRadius: '14px', padding: '20px', textAlign: 'center' }}>
+                style={{ flex: '1 1 200px', background: '#FFFFFF', border: '1px solid rgba(15,23,42,0.08)', borderRadius: '14px', padding: '20px', textAlign: 'center' }}>
                 <div style={{ position: 'relative', width: '160px', height: '160px', margin: '0 auto' }}>
                   <svg className="w-full h-full" style={{ transform: 'rotate(-90deg)' }}>
-                    <circle cx="80" cy="80" r="68" stroke="rgba(255,255,255,0.08)" strokeWidth="8" fill="transparent" />
+                    <circle cx="80" cy="80" r="68" stroke="rgba(15,23,42,0.1)" strokeWidth="8" fill="transparent" />
                     <circle cx="80" cy="80" r="68" stroke={getScoreColor(data.overallScore)} strokeWidth="8" fill="transparent"
                       strokeDasharray={2 * Math.PI * 68}
                       strokeDashoffset={2 * Math.PI * 68 * (1 - animatedScore / 100)}
                       style={{ transition: 'stroke-dashoffset 0.3s ease' }} />
                   </svg>
                   <div style={{ position: 'absolute', inset: 0, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center' }}>
-                    <span style={{ fontFamily: 'Syne, sans-serif', fontSize: '40px', color: '#FFFFFF', fontWeight: 700 }}>{animatedScore}<span style={{ fontSize: '18px' }}>%</span></span>
-                    <span style={{ fontSize: '13px', color: '#9CA3AF' }}>Profile Score</span>
+                    <span style={{ fontFamily: 'Syne, sans-serif', fontSize: '40px', color: '#0F172A', fontWeight: 700 }}>{animatedScore}<span style={{ fontSize: '18px' }}>%</span></span>
+                    <span style={{ fontSize: '13px', color: '#64748B' }}>Profile Score</span>
                   </div>
                 </div>
                 {data.profileStrength && (
@@ -306,33 +306,33 @@ export const LinkedInAnalyzer: React.FC = () => {
               </motion.div>
 
               <motion.div custom={1} variants={stagger} initial="initial" animate="animate"
-                style={{ flex: '1 1 200px', background: '#111827', border: '1px solid rgba(255,255,255,0.05)', borderRadius: '14px', padding: '20px', textAlign: 'center' }}>
-                <div style={{ fontFamily: 'Syne, sans-serif', fontSize: '48px', color: '#FFFFFF', fontWeight: 700 }}>{data.recruiterAppeal}<span style={{ fontSize: '24px', color: '#9CA3AF' }}>/10</span></div>
+                style={{ flex: '1 1 200px', background: '#FFFFFF', border: '1px solid rgba(15,23,42,0.08)', borderRadius: '14px', padding: '20px', textAlign: 'center' }}>
+                <div style={{ fontFamily: 'Syne, sans-serif', fontSize: '48px', color: '#0F172A', fontWeight: 700 }}>{data.recruiterAppeal}<span style={{ fontSize: '24px', color: '#64748B' }}>/10</span></div>
                 {renderStars(data.recruiterAppeal)}
-                <div style={{ fontSize: '13px', color: '#9CA3AF', marginTop: '8px' }}>Recruiter Appeal</div>
+                <div style={{ fontSize: '13px', color: '#64748B', marginTop: '8px' }}>Recruiter Appeal</div>
                 <div style={{ marginTop: '12px' }}>
-                  <div style={{ fontSize: '11px', color: '#9CA3AF', marginBottom: '4px' }}>{data.searchAppearanceScore}% Search Visibility</div>
-                  <div style={{ height: '4px', background: 'rgba(255,255,255,0.08)', borderRadius: '2px' }}>
+                  <div style={{ fontSize: '11px', color: '#64748B', marginBottom: '4px' }}>{data.searchAppearanceScore}% Search Visibility</div>
+                  <div style={{ height: '4px', background: 'rgba(15,23,42,0.1)', borderRadius: '2px' }}>
                     <div style={{ height: '100%', borderRadius: '2px', background: '#0EA5E9', width: `${data.searchAppearanceScore}%` }} />
                   </div>
                 </div>
               </motion.div>
 
               <motion.div custom={2} variants={stagger} initial="initial" animate="animate"
-                style={{ flex: '1 1 200px', background: '#111827', border: '1px solid rgba(255,255,255,0.05)', borderRadius: '14px', padding: '20px' }}>
-                <div style={{ fontSize: '13px', color: '#9CA3AF', marginBottom: '12px', fontWeight: 500 }}>Quick Stats</div>
+                style={{ flex: '1 1 200px', background: '#FFFFFF', border: '1px solid rgba(15,23,42,0.08)', borderRadius: '14px', padding: '20px' }}>
+                <div style={{ fontSize: '13px', color: '#64748B', marginBottom: '12px', fontWeight: 500 }}>Quick Stats</div>
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
                     <span style={{ width: '8px', height: '8px', borderRadius: '50%', background: '#4F8EF7', flexShrink: 0 }} />
-                    <span style={{ fontSize: '14px', color: '#FFFFFF' }}>Keywords Found: <strong>{data.keywordOptimization?.currentKeywords?.length || 0}</strong></span>
+                    <span style={{ fontSize: '14px', color: '#0F172A' }}>Keywords Found: <strong>{data.keywordOptimization?.currentKeywords?.length || 0}</strong></span>
                   </div>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
                     <span style={{ width: '8px', height: '8px', borderRadius: '50%', background: '#EF4444', flexShrink: 0 }} />
-                    <span style={{ fontSize: '14px', color: '#FFFFFF' }}>Keywords Missing: <strong>{data.keywordOptimization?.missingKeywords?.length || 0}</strong></span>
+                    <span style={{ fontSize: '14px', color: '#0F172A' }}>Keywords Missing: <strong>{data.keywordOptimization?.missingKeywords?.length || 0}</strong></span>
                   </div>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
                     <span style={{ width: '8px', height: '8px', borderRadius: '50%', background: '#10B981', flexShrink: 0 }} />
-                    <span style={{ fontSize: '14px', color: '#FFFFFF' }}>Quick Wins: <strong>{data.quickWins?.length || 0} available</strong></span>
+                    <span style={{ fontSize: '14px', color: '#0F172A' }}>Quick Wins: <strong>{data.quickWins?.length || 0} available</strong></span>
                   </div>
                 </div>
               </motion.div>
@@ -341,7 +341,7 @@ export const LinkedInAnalyzer: React.FC = () => {
             {/* HEADLINE CARD */}
             {data.sections?.headline && (
               <motion.div custom={3} variants={stagger} initial="initial" animate="animate"
-                style={{ background: '#111827', border: '1px solid rgba(255,255,255,0.05)', borderRadius: '14px', padding: '20px' }}>
+                style={{ background: '#FFFFFF', border: '1px solid rgba(15,23,42,0.08)', borderRadius: '14px', padding: '20px' }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '16px' }}>
                   <span style={{ fontSize: '11px', fontWeight: 700, color: '#0EA5E9', textTransform: 'uppercase', letterSpacing: '0.1em' }}>Headline</span>
                   <span style={{ fontSize: '12px', fontWeight: 600, padding: '2px 10px', borderRadius: '10px', background: `${getScoreColor(data.sections.headline.score * 10)}22`, color: getScoreColor(data.sections.headline.score * 10) }}>
@@ -357,29 +357,29 @@ export const LinkedInAnalyzer: React.FC = () => {
                 )}
                 <div style={{ display: 'grid', gridTemplateColumns: '1fr auto 1fr', gap: '16px', alignItems: 'center' }}>
                   <div style={{ background: 'rgba(239,68,68,0.06)', borderLeft: '3px solid #EF4444', borderRadius: '8px', padding: '12px 16px' }}>
-                    <div style={{ fontSize: '11px', color: '#9CA3AF', textTransform: 'uppercase', marginBottom: '4px' }}>Current</div>
-                    <div style={{ fontSize: '15px', color: '#D1D5DB' }}>{data.sections.headline.current || 'Not found'}</div>
+                    <div style={{ fontSize: '11px', color: '#64748B', textTransform: 'uppercase', marginBottom: '4px' }}>Current</div>
+                    <div style={{ fontSize: '15px', color: '#64748B' }}>{data.sections.headline.current || 'Not found'}</div>
                   </div>
                   <ArrowRight size={20} color="#4F8EF7" style={{ flexShrink: 0 }} />
                   <div style={{ background: 'rgba(16,185,129,0.06)', borderLeft: '3px solid #10B981', borderRadius: '8px', padding: '12px 16px' }}>
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '4px' }}>
                       <span style={{ fontSize: '11px', color: '#10B981', textTransform: 'uppercase' }}>Optimized ✓</span>
                       <button onClick={() => handleCopy(selectedHeadline || data.optimizedHeadline, 'headline')}
-                        style={{ background: 'transparent', border: '1px solid rgba(255,255,255,0.1)', color: '#9CA3AF', borderRadius: '6px', padding: '4px 10px', fontSize: '11px', cursor: 'pointer' }}>
+                        style={{ background: 'transparent', border: '1px solid rgba(15,23,42,0.14)', color: '#64748B', borderRadius: '6px', padding: '4px 10px', fontSize: '11px', cursor: 'pointer' }}>
                         {copiedField === 'headline' ? 'Copied! ✓' : 'Copy Headline'}
                       </button>
                     </div>
-                    <div style={{ fontSize: '15px', color: '#FFFFFF', fontWeight: 500 }}>{selectedHeadline || data.optimizedHeadline}</div>
-                    <div style={{ fontSize: '12px', color: '#9CA3AF', marginTop: '6px' }}>{data.sections.headline.explanation}</div>
+                    <div style={{ fontSize: '15px', color: '#0F172A', fontWeight: 500 }}>{selectedHeadline || data.optimizedHeadline}</div>
+                    <div style={{ fontSize: '12px', color: '#64748B', marginTop: '6px' }}>{data.sections.headline.explanation}</div>
                   </div>
                 </div>
                 {data.alternativeHeadlines && data.alternativeHeadlines.length > 0 && (
                   <div style={{ marginTop: '12px' }}>
-                    <div style={{ fontSize: '12px', color: '#9CA3AF', marginBottom: '8px' }}>2 More Options:</div>
+                    <div style={{ fontSize: '12px', color: '#64748B', marginBottom: '8px' }}>2 More Options:</div>
                     <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
                       {data.alternativeHeadlines.map((alt, i) => (
                         <button key={i} onClick={() => setSelectedHeadline(alt)}
-                          style={{ background: selectedHeadline === alt ? 'rgba(79,142,247,0.15)' : 'rgba(255,255,255,0.04)', border: selectedHeadline === alt ? '1px solid rgba(79,142,247,0.3)' : '1px solid rgba(255,255,255,0.1)', color: selectedHeadline === alt ? '#FFFFFF' : '#9CA3AF', borderRadius: '20px', padding: '6px 14px', fontSize: '13px', cursor: 'pointer' }}>
+                          style={{ background: selectedHeadline === alt ? 'rgba(79,142,247,0.15)' : 'rgba(15,23,42,0.05)', border: selectedHeadline === alt ? '1px solid rgba(79,142,247,0.3)' : '1px solid rgba(15,23,42,0.14)', color: selectedHeadline === alt ? '#0F172A' : '#64748B', borderRadius: '20px', padding: '6px 14px', fontSize: '13px', cursor: 'pointer' }}>
                           {alt}
                         </button>
                       ))}
@@ -392,7 +392,7 @@ export const LinkedInAnalyzer: React.FC = () => {
             {/* ABOUT SECTION CARD */}
             {data.sections?.about && (
               <motion.div custom={4} variants={stagger} initial="initial" animate="animate"
-                style={{ background: '#111827', border: '1px solid rgba(255,255,255,0.05)', borderRadius: '14px', padding: '20px' }}>
+                style={{ background: '#FFFFFF', border: '1px solid rgba(15,23,42,0.08)', borderRadius: '14px', padding: '20px' }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '14px' }}>
                   <span style={{ fontSize: '11px', fontWeight: 700, color: '#10B981', textTransform: 'uppercase', letterSpacing: '0.1em' }}>About Section</span>
                   <span style={{ fontSize: '12px', fontWeight: 600, padding: '2px 10px', borderRadius: '10px', background: `${getScoreColor(data.sections.about.score * 10)}22`, color: getScoreColor(data.sections.about.score * 10) }}>
@@ -414,10 +414,10 @@ export const LinkedInAnalyzer: React.FC = () => {
                   </div>
                 )}
                 <div style={{ background: 'rgba(16,185,129,0.04)', border: '1px solid rgba(16,185,129,0.15)', borderRadius: '10px', padding: '16px' }}>
-                  <div style={{ fontSize: '14px', color: '#D1D5DB', lineHeight: 1.7, whiteSpace: 'pre-wrap' }}>{data.sections.about.improved || data.profileBio}</div>
+                  <div style={{ fontSize: '14px', color: '#64748B', lineHeight: 1.7, whiteSpace: 'pre-wrap' }}>{data.sections.about.improved || data.profileBio}</div>
                 </div>
                 <button onClick={() => handleCopy(data.sections.about.improved || data.profileBio, 'about')}
-                  style={{ marginTop: '12px', background: 'transparent', border: '1px solid rgba(255,255,255,0.1)', color: '#9CA3AF', borderRadius: '8px', padding: '8px 16px', fontSize: '13px', cursor: 'pointer', display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
+                  style={{ marginTop: '12px', background: 'transparent', border: '1px solid rgba(15,23,42,0.14)', color: '#64748B', borderRadius: '8px', padding: '8px 16px', fontSize: '13px', cursor: 'pointer', display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
                   {copiedField === 'about' ? <><Check size={14} /> Copied! ✓</> : <><Copy size={14} /> Copy Full About Section</>}
                 </button>
               </motion.div>
@@ -426,7 +426,7 @@ export const LinkedInAnalyzer: React.FC = () => {
             {/* EXPERIENCE CARD */}
             {data.sections?.experience?.bulletImprovements && data.sections.experience.bulletImprovements.length > 0 && (
               <motion.div custom={5} variants={stagger} initial="initial" animate="animate"
-                style={{ background: '#111827', border: '1px solid rgba(255,255,255,0.05)', borderRadius: '14px', padding: '20px' }}>
+                style={{ background: '#FFFFFF', border: '1px solid rgba(15,23,42,0.08)', borderRadius: '14px', padding: '20px' }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '14px' }}>
                   <span style={{ fontSize: '11px', fontWeight: 700, color: '#A78BFA', textTransform: 'uppercase', letterSpacing: '0.1em' }}>Experience Bullet Improvements</span>
                   <span style={{ fontSize: '12px', fontWeight: 600, padding: '2px 10px', borderRadius: '10px', background: `${getScoreColor(data.sections.experience.score * 10)}22`, color: getScoreColor(data.sections.experience.score * 10) }}>
@@ -435,9 +435,9 @@ export const LinkedInAnalyzer: React.FC = () => {
                 </div>
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
                   {data.sections.experience.bulletImprovements.map((bi, i) => (
-                    <div key={i} style={{ background: 'rgba(255,255,255,0.02)', borderRadius: '10px', padding: '14px' }}>
+                    <div key={i} style={{ background: 'rgba(15,23,42,0.03)', borderRadius: '10px', padding: '14px' }}>
                       <div style={{ fontSize: '13px', color: '#6B7280', textDecoration: 'line-through', marginBottom: '4px' }}>{bi.original}</div>
-                      <div style={{ fontSize: '14px', color: '#FFFFFF', fontWeight: 500, marginBottom: '4px' }}>→ {bi.improved}</div>
+                      <div style={{ fontSize: '14px', color: '#0F172A', fontWeight: 500, marginBottom: '4px' }}>→ {bi.improved}</div>
                       <div style={{ fontSize: '12px', color: '#10B981' }}>{bi.reason}</div>
                     </div>
                   ))}
@@ -448,7 +448,7 @@ export const LinkedInAnalyzer: React.FC = () => {
             {/* SKILLS CARD */}
             {data.sections?.skills && (
               <motion.div custom={6} variants={stagger} initial="initial" animate="animate"
-                style={{ background: '#111827', border: '1px solid rgba(255,255,255,0.05)', borderRadius: '14px', padding: '20px' }}>
+                style={{ background: '#FFFFFF', border: '1px solid rgba(15,23,42,0.08)', borderRadius: '14px', padding: '20px' }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '14px' }}>
                   <span style={{ fontSize: '11px', fontWeight: 700, color: '#4F8EF7', textTransform: 'uppercase', letterSpacing: '0.1em' }}>Skills</span>
                   <span style={{ fontSize: '12px', fontWeight: 600, padding: '2px 10px', borderRadius: '10px', background: `${getScoreColor(data.sections.skills.score * 10)}22`, color: getScoreColor(data.sections.skills.score * 10) }}>
@@ -462,7 +462,7 @@ export const LinkedInAnalyzer: React.FC = () => {
                       {data.sections.skills.topSkillsForRole?.map((sk, i) => (
                         <span key={i} style={{ background: 'rgba(16,185,129,0.1)', border: '1px solid rgba(16,185,129,0.25)', color: '#10B981', borderRadius: '20px', padding: '4px 12px', fontSize: '12px' }}>{sk}</span>
                       ))}
-                      {(!data.sections.skills.topSkillsForRole || data.sections.skills.topSkillsForRole.length === 0) && <span style={{ fontSize: '12px', color: '#9CA3AF', fontStyle: 'italic' }}>No skills listed</span>}
+                      {(!data.sections.skills.topSkillsForRole || data.sections.skills.topSkillsForRole.length === 0) && <span style={{ fontSize: '12px', color: '#64748B', fontStyle: 'italic' }}>No skills listed</span>}
                     </div>
                   </div>
                   <div>
@@ -472,17 +472,17 @@ export const LinkedInAnalyzer: React.FC = () => {
                         <span key={i} onClick={() => { toast.success(`"${sk}" added to your copy-paste list`); }}
                           style={{ background: 'rgba(79,142,247,0.1)', border: '1px solid rgba(79,142,247,0.25)', color: '#4F8EF7', borderRadius: '20px', padding: '4px 12px', fontSize: '12px', cursor: 'pointer' }}>{sk}</span>
                       ))}
-                      {(!data.sections.skills.missingSkills || data.sections.skills.missingSkills.length === 0) && <span style={{ fontSize: '12px', color: '#9CA3AF', fontStyle: 'italic' }}>None missing</span>}
+                      {(!data.sections.skills.missingSkills || data.sections.skills.missingSkills.length === 0) && <span style={{ fontSize: '12px', color: '#64748B', fontStyle: 'italic' }}>None missing</span>}
                     </div>
                   </div>
                   <div>
-                    <div style={{ fontSize: '11px', fontWeight: 700, color: '#9CA3AF', textTransform: 'uppercase', marginBottom: '8px' }}>− Remove</div>
+                    <div style={{ fontSize: '11px', fontWeight: 700, color: '#64748B', textTransform: 'uppercase', marginBottom: '8px' }}>− Remove</div>
                     <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px' }}>
                       {data.sections.skills.skillsToRemove?.map((sk, i) => (
-                        <span key={i} style={{ background: 'rgba(156,163,175,0.1)', border: '1px solid rgba(156,163,175,0.2)', color: '#9CA3AF', borderRadius: '20px', padding: '4px 12px', fontSize: '12px', fontStyle: 'italic', cursor: 'pointer' }}
+                        <span key={i} style={{ background: 'rgba(156,163,175,0.1)', border: '1px solid rgba(156,163,175,0.2)', color: '#64748B', borderRadius: '20px', padding: '4px 12px', fontSize: '12px', fontStyle: 'italic', cursor: 'pointer' }}
                           title="These may be outdated for your target role">{sk}</span>
                       ))}
-                      {(!data.sections.skills.skillsToRemove || data.sections.skills.skillsToRemove.length === 0) && <span style={{ fontSize: '12px', color: '#9CA3AF', fontStyle: 'italic' }}>None to remove</span>}
+                      {(!data.sections.skills.skillsToRemove || data.sections.skills.skillsToRemove.length === 0) && <span style={{ fontSize: '12px', color: '#64748B', fontStyle: 'italic' }}>None to remove</span>}
                     </div>
                   </div>
                 </div>
@@ -492,29 +492,29 @@ export const LinkedInAnalyzer: React.FC = () => {
             {/* QUICK WINS PANEL */}
             {data.quickWins && data.quickWins.length > 0 && (
               <motion.div custom={7} variants={stagger} initial="initial" animate="animate"
-                style={{ background: '#111827', border: '1px solid rgba(255,255,255,0.05)', borderRadius: '14px', padding: '20px' }}>
+                style={{ background: '#FFFFFF', border: '1px solid rgba(15,23,42,0.08)', borderRadius: '14px', padding: '20px' }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '4px' }}>
-                  <h3 style={{ fontFamily: 'Syne, sans-serif', fontSize: '20px', color: '#FFFFFF', fontWeight: 700 }}>Quick Wins — Do These First</h3>
+                  <h3 style={{ fontFamily: 'Syne, sans-serif', fontSize: '20px', color: '#0F172A', fontWeight: 700 }}>Quick Wins — Do These First</h3>
                 </div>
-                <div style={{ fontSize: '13px', color: '#9CA3AF', marginBottom: '12px' }}>Biggest impact with least effort</div>
+                <div style={{ fontSize: '13px', color: '#64748B', marginBottom: '12px' }}>Biggest impact with least effort</div>
                 <div style={{ marginBottom: '14px', display: 'flex', alignItems: 'center', gap: '8px' }}>
-                  <div style={{ flex: 1, height: '6px', background: 'rgba(255,255,255,0.08)', borderRadius: '3px' }}>
+                  <div style={{ flex: 1, height: '6px', background: 'rgba(15,23,42,0.1)', borderRadius: '3px' }}>
                     <div style={{ height: '100%', borderRadius: '3px', background: 'linear-gradient(90deg, #0EA5E9, #0284C7)', width: `${(doneWins.size / data.quickWins.length) * 100}%', transition: 'width 0.3s'` as any }} />
                   </div>
-                  <span style={{ fontSize: '12px', color: '#9CA3AF', whiteSpace: 'nowrap' }}>{doneWins.size} of {data.quickWins.length} completed</span>
+                  <span style={{ fontSize: '12px', color: '#64748B', whiteSpace: 'nowrap' }}>{doneWins.size} of {data.quickWins.length} completed</span>
                 </div>
                 <div style={{ display: 'flex', flexWrap: 'wrap', gap: '12px' }}>
                   {data.quickWins.map((w, i) => {
                     const done = doneWins.has(i);
                     const ic = impactColor(w.impact);
                     return (
-                      <div key={i} style={{ flex: '1 1 220px', background: 'rgba(255,255,255,0.02)', border: '1px solid rgba(255,255,255,0.06)', borderRadius: '12px', padding: '16px', opacity: done ? 0.5 : 1 }}>
+                      <div key={i} style={{ flex: '1 1 220px', background: 'rgba(15,23,42,0.03)', border: '1px solid rgba(15,23,42,0.08)', borderRadius: '12px', padding: '16px', opacity: done ? 0.5 : 1 }}>
                         <div style={{ display: 'flex', gap: '6px', marginBottom: '8px', flexWrap: 'wrap' }}>
                           <span style={{ fontSize: '10px', fontWeight: 600, padding: '2px 8px', borderRadius: '10px', background: ic.bg, color: ic.color }}>{w.impact}</span>
-                          <span style={{ fontSize: '11px', color: '#9CA3AF', display: 'flex', alignItems: 'center', gap: '4px' }}><Clock size={12} /> {w.timeToComplete}</span>
+                          <span style={{ fontSize: '11px', color: '#64748B', display: 'flex', alignItems: 'center', gap: '4px' }}><Clock size={12} /> {w.timeToComplete}</span>
                         </div>
-                        <div style={{ fontSize: '14px', color: '#FFFFFF', lineHeight: 1.5, textDecoration: done ? 'line-through' : 'none', marginBottom: '10px' }}>{w.action}</div>
-                        <label style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '12px', color: '#9CA3AF', cursor: 'pointer' }}>
+                        <div style={{ fontSize: '14px', color: '#0F172A', lineHeight: 1.5, textDecoration: done ? 'line-through' : 'none', marginBottom: '10px' }}>{w.action}</div>
+                        <label style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '12px', color: '#64748B', cursor: 'pointer' }}>
                           <input type="checkbox" checked={done} onChange={() => setDoneWins(prev => { const n = new Set(prev); done ? n.delete(i) : n.add(i); return n; })}
                             style={{ accentColor: '#10B981' }} />
                           Mark as done
@@ -529,41 +529,41 @@ export const LinkedInAnalyzer: React.FC = () => {
             {/* COPY-PASTE READY BOX */}
             <motion.div custom={8} variants={stagger} initial="initial" animate="animate"
               style={{ background: 'rgba(79,142,247,0.06)', border: '1px solid rgba(79,142,247,0.15)', borderRadius: '16px', padding: '24px' }}>
-              <h3 style={{ fontFamily: 'Syne, sans-serif', fontSize: '20px', color: '#FFFFFF', marginBottom: '20px' }}>Ready to Update Your Profile</h3>
+              <h3 style={{ fontFamily: 'Syne, sans-serif', fontSize: '20px', color: '#0F172A', marginBottom: '20px' }}>Ready to Update Your Profile</h3>
               <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
                 <div>
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '6px' }}>
-                    <span style={{ fontSize: '13px', color: '#FFFFFF', fontWeight: 500 }}>Optimized Headline</span>
+                    <span style={{ fontSize: '13px', color: '#0F172A', fontWeight: 500 }}>Optimized Headline</span>
                     <button onClick={() => handleCopy(selectedHeadline || data.optimizedHeadline, 'cp-headline')}
-                      style={{ background: 'transparent', border: '1px solid rgba(255,255,255,0.1)', color: '#9CA3AF', borderRadius: '6px', padding: '4px 12px', fontSize: '11px', cursor: 'pointer' }}>
+                      style={{ background: 'transparent', border: '1px solid rgba(15,23,42,0.14)', color: '#64748B', borderRadius: '6px', padding: '4px 12px', fontSize: '11px', cursor: 'pointer' }}>
                       {copiedField === 'cp-headline' ? 'Copied!' : 'Copy'}
                     </button>
                   </div>
-                  <div style={{ background: 'rgba(255,255,255,0.03)', borderRadius: '8px', padding: '12px', fontSize: '14px', color: '#D1D5DB' }}>
+                  <div style={{ background: 'rgba(15,23,42,0.04)', borderRadius: '8px', padding: '12px', fontSize: '14px', color: '#64748B' }}>
                     {selectedHeadline || data.optimizedHeadline}
                   </div>
                 </div>
                 <div>
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '6px' }}>
-                    <span style={{ fontSize: '13px', color: '#FFFFFF', fontWeight: 500 }}>New About Section</span>
+                    <span style={{ fontSize: '13px', color: '#0F172A', fontWeight: 500 }}>New About Section</span>
                     <button onClick={() => handleCopy(data.sections?.about?.improved || data.profileBio, 'cp-about')}
-                      style={{ background: 'transparent', border: '1px solid rgba(255,255,255,0.1)', color: '#9CA3AF', borderRadius: '6px', padding: '4px 12px', fontSize: '11px', cursor: 'pointer' }}>
+                      style={{ background: 'transparent', border: '1px solid rgba(15,23,42,0.14)', color: '#64748B', borderRadius: '6px', padding: '4px 12px', fontSize: '11px', cursor: 'pointer' }}>
                       {copiedField === 'cp-about' ? 'Copied!' : 'Copy'}
                     </button>
                   </div>
-                  <div style={{ background: 'rgba(255,255,255,0.03)', borderRadius: '8px', padding: '12px', fontSize: '14px', color: '#D1D5DB', maxHeight: '120px', overflow: 'auto' }}>
+                  <div style={{ background: 'rgba(15,23,42,0.04)', borderRadius: '8px', padding: '12px', fontSize: '14px', color: '#64748B', maxHeight: '120px', overflow: 'auto' }}>
                     {data.sections?.about?.improved || data.profileBio}
                   </div>
                 </div>
                 <div>
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '6px' }}>
-                    <span style={{ fontSize: '13px', color: '#FFFFFF', fontWeight: 500 }}>Skills to Add (comma separated)</span>
+                    <span style={{ fontSize: '13px', color: '#0F172A', fontWeight: 500 }}>Skills to Add (comma separated)</span>
                     <button onClick={() => handleCopy((data.sections?.skills?.missingSkills || []).join(', '), 'cp-skills')}
-                      style={{ background: 'transparent', border: '1px solid rgba(255,255,255,0.1)', color: '#9CA3AF', borderRadius: '6px', padding: '4px 12px', fontSize: '11px', cursor: 'pointer' }}>
+                      style={{ background: 'transparent', border: '1px solid rgba(15,23,42,0.14)', color: '#64748B', borderRadius: '6px', padding: '4px 12px', fontSize: '11px', cursor: 'pointer' }}>
                       {copiedField === 'cp-skills' ? 'Copied!' : 'Copy'}
                     </button>
                   </div>
-                  <div style={{ background: 'rgba(255,255,255,0.03)', borderRadius: '8px', padding: '12px', fontSize: '14px', color: '#D1D5DB' }}>
+                  <div style={{ background: 'rgba(15,23,42,0.04)', borderRadius: '8px', padding: '12px', fontSize: '14px', color: '#64748B' }}>
                     {(data.sections?.skills?.missingSkills || []).join(', ') || 'No skills to add'}
                   </div>
                 </div>
@@ -575,15 +575,15 @@ export const LinkedInAnalyzer: React.FC = () => {
               <motion.div custom={9} variants={stagger} initial="initial" animate="animate"
                 style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '16px' }}>
                 {data.connectionStrategy && (
-                  <div style={{ background: '#111827', border: '1px solid rgba(255,255,255,0.05)', borderRadius: '14px', padding: '20px' }}>
+                  <div style={{ background: '#FFFFFF', border: '1px solid rgba(15,23,42,0.08)', borderRadius: '14px', padding: '20px' }}>
                     <div style={{ fontSize: '11px', fontWeight: 700, color: '#0EA5E9', textTransform: 'uppercase', letterSpacing: '0.1em', marginBottom: '8px' }}>Connection Strategy</div>
-                    <div style={{ fontSize: '14px', color: '#D1D5DB', lineHeight: 1.6 }}>{data.connectionStrategy}</div>
+                    <div style={{ fontSize: '14px', color: '#64748B', lineHeight: 1.6 }}>{data.connectionStrategy}</div>
                   </div>
                 )}
                 {data.contentStrategy && (
-                  <div style={{ background: '#111827', border: '1px solid rgba(255,255,255,0.05)', borderRadius: '14px', padding: '20px' }}>
+                  <div style={{ background: '#FFFFFF', border: '1px solid rgba(15,23,42,0.08)', borderRadius: '14px', padding: '20px' }}>
                     <div style={{ fontSize: '11px', fontWeight: 700, color: '#0EA5E9', textTransform: 'uppercase', letterSpacing: '0.1em', marginBottom: '8px' }}>Content Strategy</div>
-                    <div style={{ fontSize: '14px', color: '#D1D5DB', lineHeight: 1.6 }}>{data.contentStrategy}</div>
+                    <div style={{ fontSize: '14px', color: '#64748B', lineHeight: 1.6 }}>{data.contentStrategy}</div>
                   </div>
                 )}
               </motion.div>
@@ -592,7 +592,7 @@ export const LinkedInAnalyzer: React.FC = () => {
             {/* Reset button */}
             <div style={{ display: 'flex', justifyContent: 'center', paddingTop: '8px' }}>
               <button onClick={handleReset}
-                style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', padding: '10px 24px', fontSize: '13px', fontWeight: 600, color: '#FFFFFF', borderRadius: '12px', border: '1px solid rgba(255,255,255,0.15)', background: 'transparent', cursor: 'pointer' }}>
+                style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', padding: '10px 24px', fontSize: '13px', fontWeight: 600, color: '#0F172A', borderRadius: '12px', border: '1px solid rgba(15,23,42,0.2)', background: 'transparent', cursor: 'pointer' }}>
                 <ChevronLeft size={16} /> Analyze Another Profile
               </button>
             </div>
